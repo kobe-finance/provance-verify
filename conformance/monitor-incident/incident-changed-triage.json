@@ -1,0 +1,629 @@
+{
+  "format": "provance-monitor-incident-proof",
+  "format_version": 1,
+  "incident_id": "0b78e6f8-8ff4-4ed6-93a6-c2d5653d929a",
+  "system_id": "ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+  "clock_version": "1",
+  "actions": [
+    {
+      "seq": 1,
+      "action": "open",
+      "state": "detected",
+      "body": {
+        "incident_id": "0b78e6f8-8ff4-4ed6-93a6-c2d5653d929a",
+        "seq": 1,
+        "action": "open",
+        "state": "detected",
+        "clock_version": "1",
+        "classification": null,
+        "subtype": null,
+        "reason_code": null,
+        "reason_sha256": null,
+        "report": null,
+        "corrective_measure_at": null,
+        "links": {}
+      },
+      "record": {
+        "position": 3,
+        "seq": 202,
+        "record_id": "50054e06-2d80-4f64-ba6f-ce7fb0b62b12",
+        "record_hash": "89ace7027c26bec33d132369ef094e77d4830d766b2bdb2bd3615d0c2616d37e",
+        "record": {
+          "format_version": 2,
+          "record_id": "50054e06-2d80-4f64-ba6f-ce7fb0b62b12",
+          "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+          "tenant_id": "3fa7e1a5-c4ec-4c0b-9884-156fa9d6efbe",
+          "prev_hash": "2b2488274601fa427d4735a6128d7c341ec146a1d154c254a92e05255c627fa1",
+          "record_type": "monitor_incident",
+          "recorded_at": "2026-11-30T05:12:50.618679Z",
+          "subject": {
+            "id": "80211c38-cbad-44d1-8363-e18846eb5cbb",
+            "kind": "monitor_incident_event",
+            "sha256": "6321b867232eb79c17aff765ccbbeca52ffc58659b4009f8bdafdb8cf383ecc6",
+            "version": 1
+          },
+          "activity": {
+            "kind": "monitor_incident_open",
+            "tool": {
+              "git_sha": null,
+              "service": "provance-api",
+              "version": "2.0.0a0"
+            },
+            "context": {
+              "incident_id": "0b78e6f8-8ff4-4ed6-93a6-c2d5653d929a"
+            },
+            "batch_id": null,
+            "ended_at": null,
+            "started_at": null
+          },
+          "inputs": [],
+          "model_call": null,
+          "policies": [],
+          "actor": {
+            "id": "e5605a29-e99c-408b-912a-a02921d7270d",
+            "type": "user",
+            "on_behalf_of": null
+          },
+          "outcome": {
+            "state": "detected",
+            "subtype": null,
+            "report_kind": null,
+            "clock_version": "1",
+            "classification": null
+          }
+        }
+      },
+      "chain": {
+        "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+        "tree_size": 8,
+        "tree_root": "dd9a94b8d2e19562c1f4bac373b617b7170842f6cca66607650325357a857433",
+        "leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+        "path": [
+          "77b954a6c07f9a5abe3018950ddcbe0dfaf6820020f51a9b2ec93746d5d83d4d",
+          "a6071661405da8359aeb96e94daa4c847e9b9d5925ae1e93195ee5eb38fc69ff",
+          "dbc7efab348ed094d4b52d269f482aa4e5ac2369da475c67a017a81e30b6f97e"
+        ]
+      },
+      "checkpoint": {
+        "checkpoint_id": "f6b5175e-fdad-451a-b085-f951fc413e77",
+        "sequence": 12,
+        "trigger": "evidence",
+        "created_at": "2026-11-30T05:12:50.639464+00:00",
+        "statement": {
+          "chain_count": 48,
+          "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+          "chains_root": "64fd47527d1cdba9b0332e16869a2de9dc21243288d71ba40cf6d603f58a2f6a",
+          "checkpoint_id": "f6b5175e-fdad-451a-b085-f951fc413e77",
+          "created_at": "2026-11-30T05:12:50.643641Z",
+          "environment": "development",
+          "hash": "SHA-256",
+          "previous": {
+            "checkpoint_id": "303ddd74-ceed-4521-8282-ff142c8f2457",
+            "statement_sha256": "405194c0486a0808c4dc848da870a7f309c3b213846c15fc295db29952d2ba9a"
+          },
+          "public_leaf_rule": "public Scan tree: RFC 9162 over the leaves in the order they were added; leaf = the RFC 8785 (JCS) UTF-8 bytes of {type, repository, github_repository_id, commit, run_id, statement_sha256, scanned_at}",
+          "public_tree_root": "9e04f597045ba2793e631ae7db7e337b365c05603c5ea1116a600aee0818c1e8",
+          "public_tree_size": 16,
+          "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+          "sequence": 12,
+          "type": "https://provancelabs.org/provenance/checkpoint/v2"
+        },
+        "statement_sha256": "1125f0c7306a7e754151ef62656fcaedf3487f7abf4de55cd5fce9e0ecf20449",
+        "signature": {
+          "value": "BWcPgkPebaZmzIsP+ov/fk6LJcYYAU4wBXrcELOvREUzavK40gdxLwnVkJ7gxn4due/WKniHm/C/nqDo7OqjAg==",
+          "key_id": "9ff9055a2487a946",
+          "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+          "algorithm": "Ed25519",
+          "signed_content": "RFC 8785 (JCS) canonical form of the checkpoint statement",
+          "canonicalization": "RFC 8785 (JCS)"
+        },
+        "key_id": "9ff9055a2487a946",
+        "tsa": {
+          "status": "timestamped",
+          "url": "http://127.0.0.1:61847/tsr",
+          "gen_time": "2026-11-30T05:12:50+00:00",
+          "serial": "1001",
+          "policy": "1.3.6.1.4.1.4146.2.3",
+          "nonce": 9010741559915935909,
+          "tsa_certificate_sha256": "5780e7cbf8a256c35bbf3b7d84f5c98405310edd1b5ba055ba14ab1ee37a1b5e",
+          "error": null,
+          "imprint": {
+            "hash": "SHA-256",
+            "of": "the RFC 8785 (JCS) bytes of the statement",
+            "value": "1125f0c7306a7e754151ef62656fcaedf3487f7abf4de55cd5fce9e0ecf20449"
+          },
+          "token": "MIIDLQYJKoZIhvcNAQcCoIIDHjCCAxoCAQMxDTALBglghkgBZQMEAgEwcQYLKoZIhvcNAQkQAQSgYgRgMF4CAQEGCSsGAQQBoDICAzAvMAsGCWCGSAFlAwQCAQQgESXwxzBqfnVBUe9iZW/K7fNIf3q/TeVc1fzp4OzyBEkCAgPpGA8yMDI2MTEzMDA1MTI1MFoCCH0MlbUxo3iloIIBXzCCAVswggEBoAMCAQICFAMOUZtlkE9F39TrWXL7/919dl4uMAoGCCqGSM49BAMCMCExHzAdBgNVBAMMFlByb3ZhbmNlIFRlc3QgVFNBIFJvb3QwIBcNMjYxMTI5MDUxMjUwWhgPMjEyNjExMDYwNTEyNTBaMBwxGjAYBgNVBAMMEVByb3ZhbmNlIFRlc3QgVFNBMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEuautuxmNmRrterijzy8qIcleSHrquvOU9yYj00B5nrTRPSS0IJbyrjtWJZjejYh3UJfs3kYYZwSMMEuT/HHd3qMaMBgwFgYDVR0lAQH/BAwwCgYIKwYBBQUHAwgwCgYIKoZIzj0EAwIDSAAwRQIgXX5879giO+HgMY35xC6GG1TlZ+mpic+FiXhMToX5qD0CIQDfSg9Pn9itqwvQellLGYeUiPnHIl2i2GmGkid0c77c6jGCAS4wggEqAgEBMDkwITEfMB0GA1UEAwwWUHJvdmFuY2UgVGVzdCBUU0EgUm9vdAIUAw5Rm2WQT0Xf1OtZcvv/3X12Xi4wCwYJYIZIAWUDBAIBoIGGMBoGCSqGSIb3DQEJAzENBgsqhkiG9w0BCRABBDAvBgkqhkiG9w0BCQQxIgQg00cIvGQrxVWKeChwv3cjKd6Ad4L5tQxk8QOg6q+G6JAwNwYLKoZIhvcNAQkQAi8xKDAmMCQwIgQgV4Dny/iiVsNbvzt9hPXJhAUxDt0bW6BVuhSrHuN6G14wCgYIKoZIzj0EAwIESDBGAiEAobO5gDK75rQPopSoxs5S+m/f8kygLFMXEdt0T2UFBBYCIQD0fjg5IpCFH+fUhPPY9stG/gACNZ4EPa5UZNejaMkjBA=="
+        },
+        "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+        "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+        "chains": [
+          {
+            "tenant_id": "3fa7e1a5-c4ec-4c0b-9884-156fa9d6efbe",
+            "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+            "head_seq": 210,
+            "head_hash": "f16abcf5eb4ed3acb6f88288c3662ad29ed2867a197e53afa81fb6a764671851",
+            "tree_size": 8,
+            "tree_root": "dd9a94b8d2e19562c1f4bac373b617b7170842f6cca66607650325357a857433",
+            "leaf_index": 11,
+            "path": [
+              "5bb3267725372d2467cc419802f1fad49222ba3c24e4092e607911c02a9b5fef",
+              "a4b5ec6f300516dfcf2070965f0fc92e093f02467fb85994970abe649c1ed403",
+              "59df379bceba35c41f0559ebd57cbb9b06a91d01ed1a461239c6899954681e2c",
+              "93c565657df62552e0f1ad05dd17327a4b466c27b84232f64d24fbcca407cab3",
+              "25d0bfcd429b35bb4c2e02f3898f57a0ad584d355192ff4e0e3ba26cc56cdf67",
+              "f5fedfa23b9aef6a9faff7dc9e2bb5379f36250a893b489a2ac2bd8094dcfb9f"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "action": "triage",
+      "state": "triaged",
+      "body": {
+        "incident_id": "0b78e6f8-8ff4-4ed6-93a6-c2d5653d929a",
+        "seq": 2,
+        "action": "triage",
+        "state": "triaged",
+        "clock_version": "1",
+        "classification": "not_reportable",
+        "subtype": null,
+        "reason_code": null,
+        "reason_sha256": null,
+        "report": null,
+        "corrective_measure_at": null,
+        "links": {}
+      },
+      "record": {
+        "position": 4,
+        "seq": 204,
+        "record_id": "d147ed8d-ad9b-4768-bf73-66f4413a8c8e",
+        "record_hash": "320955fa3cf2e1bbb6cec24fcf0e12f3a738f654b96b8daf61e8c90a2b2ce469",
+        "record": {
+          "format_version": 2,
+          "record_id": "d147ed8d-ad9b-4768-bf73-66f4413a8c8e",
+          "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+          "tenant_id": "3fa7e1a5-c4ec-4c0b-9884-156fa9d6efbe",
+          "prev_hash": "89ace7027c26bec33d132369ef094e77d4830d766b2bdb2bd3615d0c2616d37e",
+          "record_type": "monitor_incident",
+          "recorded_at": "2026-11-30T05:12:50.621880Z",
+          "subject": {
+            "id": "f3f3b280-53a9-46de-9f00-f842f01f2755",
+            "kind": "monitor_incident_event",
+            "sha256": "db1b400722d1330b271c75afd21b8b5359dfe364b64b5b7e855b4213290bacad",
+            "version": 2
+          },
+          "activity": {
+            "kind": "monitor_incident_triage",
+            "tool": {
+              "git_sha": null,
+              "service": "provance-api",
+              "version": "2.0.0a0"
+            },
+            "context": {
+              "incident_id": "0b78e6f8-8ff4-4ed6-93a6-c2d5653d929a"
+            },
+            "batch_id": null,
+            "ended_at": null,
+            "started_at": null
+          },
+          "inputs": [],
+          "model_call": null,
+          "policies": [],
+          "actor": {
+            "id": "e5605a29-e99c-408b-912a-a02921d7270d",
+            "type": "user",
+            "on_behalf_of": null
+          },
+          "outcome": {
+            "state": "triaged",
+            "subtype": null,
+            "report_kind": null,
+            "clock_version": "1",
+            "classification": "serious_incident"
+          }
+        }
+      },
+      "chain": {
+        "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+        "tree_size": 8,
+        "tree_root": "dd9a94b8d2e19562c1f4bac373b617b7170842f6cca66607650325357a857433",
+        "leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+        "path": [
+          "dc0195def7e21fe119152bc4d6036fd8c347495a61e8def789d701d94da4418d",
+          "03cd11b83d6d3f084ce1e28ae6316fa8a93c66ab039d556416188db843870528",
+          "a6d4a82e8926501a861460e165719007eb36bf7d866c6233b805b66303c2bcac"
+        ]
+      },
+      "checkpoint": {
+        "checkpoint_id": "f6b5175e-fdad-451a-b085-f951fc413e77",
+        "sequence": 12,
+        "trigger": "evidence",
+        "created_at": "2026-11-30T05:12:50.639464+00:00",
+        "statement": {
+          "chain_count": 48,
+          "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+          "chains_root": "64fd47527d1cdba9b0332e16869a2de9dc21243288d71ba40cf6d603f58a2f6a",
+          "checkpoint_id": "f6b5175e-fdad-451a-b085-f951fc413e77",
+          "created_at": "2026-11-30T05:12:50.643641Z",
+          "environment": "development",
+          "hash": "SHA-256",
+          "previous": {
+            "checkpoint_id": "303ddd74-ceed-4521-8282-ff142c8f2457",
+            "statement_sha256": "405194c0486a0808c4dc848da870a7f309c3b213846c15fc295db29952d2ba9a"
+          },
+          "public_leaf_rule": "public Scan tree: RFC 9162 over the leaves in the order they were added; leaf = the RFC 8785 (JCS) UTF-8 bytes of {type, repository, github_repository_id, commit, run_id, statement_sha256, scanned_at}",
+          "public_tree_root": "9e04f597045ba2793e631ae7db7e337b365c05603c5ea1116a600aee0818c1e8",
+          "public_tree_size": 16,
+          "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+          "sequence": 12,
+          "type": "https://provancelabs.org/provenance/checkpoint/v2"
+        },
+        "statement_sha256": "1125f0c7306a7e754151ef62656fcaedf3487f7abf4de55cd5fce9e0ecf20449",
+        "signature": {
+          "value": "BWcPgkPebaZmzIsP+ov/fk6LJcYYAU4wBXrcELOvREUzavK40gdxLwnVkJ7gxn4due/WKniHm/C/nqDo7OqjAg==",
+          "key_id": "9ff9055a2487a946",
+          "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+          "algorithm": "Ed25519",
+          "signed_content": "RFC 8785 (JCS) canonical form of the checkpoint statement",
+          "canonicalization": "RFC 8785 (JCS)"
+        },
+        "key_id": "9ff9055a2487a946",
+        "tsa": {
+          "status": "timestamped",
+          "url": "http://127.0.0.1:61847/tsr",
+          "gen_time": "2026-11-30T05:12:50+00:00",
+          "serial": "1001",
+          "policy": "1.3.6.1.4.1.4146.2.3",
+          "nonce": 9010741559915935909,
+          "tsa_certificate_sha256": "5780e7cbf8a256c35bbf3b7d84f5c98405310edd1b5ba055ba14ab1ee37a1b5e",
+          "error": null,
+          "imprint": {
+            "hash": "SHA-256",
+            "of": "the RFC 8785 (JCS) bytes of the statement",
+            "value": "1125f0c7306a7e754151ef62656fcaedf3487f7abf4de55cd5fce9e0ecf20449"
+          },
+          "token": "MIIDLQYJKoZIhvcNAQcCoIIDHjCCAxoCAQMxDTALBglghkgBZQMEAgEwcQYLKoZIhvcNAQkQAQSgYgRgMF4CAQEGCSsGAQQBoDICAzAvMAsGCWCGSAFlAwQCAQQgESXwxzBqfnVBUe9iZW/K7fNIf3q/TeVc1fzp4OzyBEkCAgPpGA8yMDI2MTEzMDA1MTI1MFoCCH0MlbUxo3iloIIBXzCCAVswggEBoAMCAQICFAMOUZtlkE9F39TrWXL7/919dl4uMAoGCCqGSM49BAMCMCExHzAdBgNVBAMMFlByb3ZhbmNlIFRlc3QgVFNBIFJvb3QwIBcNMjYxMTI5MDUxMjUwWhgPMjEyNjExMDYwNTEyNTBaMBwxGjAYBgNVBAMMEVByb3ZhbmNlIFRlc3QgVFNBMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEuautuxmNmRrterijzy8qIcleSHrquvOU9yYj00B5nrTRPSS0IJbyrjtWJZjejYh3UJfs3kYYZwSMMEuT/HHd3qMaMBgwFgYDVR0lAQH/BAwwCgYIKwYBBQUHAwgwCgYIKoZIzj0EAwIDSAAwRQIgXX5879giO+HgMY35xC6GG1TlZ+mpic+FiXhMToX5qD0CIQDfSg9Pn9itqwvQellLGYeUiPnHIl2i2GmGkid0c77c6jGCAS4wggEqAgEBMDkwITEfMB0GA1UEAwwWUHJvdmFuY2UgVGVzdCBUU0EgUm9vdAIUAw5Rm2WQT0Xf1OtZcvv/3X12Xi4wCwYJYIZIAWUDBAIBoIGGMBoGCSqGSIb3DQEJAzENBgsqhkiG9w0BCRABBDAvBgkqhkiG9w0BCQQxIgQg00cIvGQrxVWKeChwv3cjKd6Ad4L5tQxk8QOg6q+G6JAwNwYLKoZIhvcNAQkQAi8xKDAmMCQwIgQgV4Dny/iiVsNbvzt9hPXJhAUxDt0bW6BVuhSrHuN6G14wCgYIKoZIzj0EAwIESDBGAiEAobO5gDK75rQPopSoxs5S+m/f8kygLFMXEdt0T2UFBBYCIQD0fjg5IpCFH+fUhPPY9stG/gACNZ4EPa5UZNejaMkjBA=="
+        },
+        "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+        "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+        "chains": [
+          {
+            "tenant_id": "3fa7e1a5-c4ec-4c0b-9884-156fa9d6efbe",
+            "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+            "head_seq": 210,
+            "head_hash": "f16abcf5eb4ed3acb6f88288c3662ad29ed2867a197e53afa81fb6a764671851",
+            "tree_size": 8,
+            "tree_root": "dd9a94b8d2e19562c1f4bac373b617b7170842f6cca66607650325357a857433",
+            "leaf_index": 11,
+            "path": [
+              "5bb3267725372d2467cc419802f1fad49222ba3c24e4092e607911c02a9b5fef",
+              "a4b5ec6f300516dfcf2070965f0fc92e093f02467fb85994970abe649c1ed403",
+              "59df379bceba35c41f0559ebd57cbb9b06a91d01ed1a461239c6899954681e2c",
+              "93c565657df62552e0f1ad05dd17327a4b466c27b84232f64d24fbcca407cab3",
+              "25d0bfcd429b35bb4c2e02f3898f57a0ad584d355192ff4e0e3ba26cc56cdf67",
+              "f5fedfa23b9aef6a9faff7dc9e2bb5379f36250a893b489a2ac2bd8094dcfb9f"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "action": "report",
+      "state": "reported",
+      "body": {
+        "incident_id": "0b78e6f8-8ff4-4ed6-93a6-c2d5653d929a",
+        "seq": 3,
+        "action": "report",
+        "state": "reported",
+        "clock_version": "1",
+        "classification": "serious_incident",
+        "subtype": null,
+        "reason_code": null,
+        "reason_sha256": null,
+        "report": {
+          "kind": "initial",
+          "channel": "portal",
+          "sent_at": "2026-03-29T03:30:00+00:00",
+          "authority": "Market surveillance authority",
+          "report_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "authority_reference": "MSA-2026-0042"
+        },
+        "corrective_measure_at": null,
+        "links": {}
+      },
+      "record": {
+        "position": 5,
+        "seq": 206,
+        "record_id": "4fff51cb-09b7-4ec9-82af-52c764614dc9",
+        "record_hash": "51cc2d863490b16dc33e149fd0d958300b8ddea2d1e12b20d79773a1fe9695ad",
+        "record": {
+          "format_version": 2,
+          "record_id": "4fff51cb-09b7-4ec9-82af-52c764614dc9",
+          "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+          "tenant_id": "3fa7e1a5-c4ec-4c0b-9884-156fa9d6efbe",
+          "prev_hash": "320955fa3cf2e1bbb6cec24fcf0e12f3a738f654b96b8daf61e8c90a2b2ce469",
+          "record_type": "monitor_incident",
+          "recorded_at": "2026-11-30T05:12:50.623969Z",
+          "subject": {
+            "id": "d006f6b7-502c-45e9-be60-37c4c37e7410",
+            "kind": "monitor_incident_event",
+            "sha256": "e5732bfdc48a20384c43f42938e395afa9630d7df5a16d8ba31f46d2697cee26",
+            "version": 3
+          },
+          "activity": {
+            "kind": "monitor_incident_report",
+            "tool": {
+              "git_sha": null,
+              "service": "provance-api",
+              "version": "2.0.0a0"
+            },
+            "context": {
+              "incident_id": "0b78e6f8-8ff4-4ed6-93a6-c2d5653d929a"
+            },
+            "batch_id": null,
+            "ended_at": null,
+            "started_at": null
+          },
+          "inputs": [],
+          "model_call": null,
+          "policies": [],
+          "actor": {
+            "id": "e5605a29-e99c-408b-912a-a02921d7270d",
+            "type": "user",
+            "on_behalf_of": null
+          },
+          "outcome": {
+            "state": "reported",
+            "subtype": null,
+            "report_kind": "initial",
+            "clock_version": "1",
+            "classification": "serious_incident"
+          }
+        }
+      },
+      "chain": {
+        "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+        "tree_size": 8,
+        "tree_root": "dd9a94b8d2e19562c1f4bac373b617b7170842f6cca66607650325357a857433",
+        "leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+        "path": [
+          "a521018b16ae875067ed6f4e1d4083fe241cc5e4c392ecd06080c4faa8aeed06",
+          "03cd11b83d6d3f084ce1e28ae6316fa8a93c66ab039d556416188db843870528",
+          "a6d4a82e8926501a861460e165719007eb36bf7d866c6233b805b66303c2bcac"
+        ]
+      },
+      "checkpoint": {
+        "checkpoint_id": "f6b5175e-fdad-451a-b085-f951fc413e77",
+        "sequence": 12,
+        "trigger": "evidence",
+        "created_at": "2026-11-30T05:12:50.639464+00:00",
+        "statement": {
+          "chain_count": 48,
+          "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+          "chains_root": "64fd47527d1cdba9b0332e16869a2de9dc21243288d71ba40cf6d603f58a2f6a",
+          "checkpoint_id": "f6b5175e-fdad-451a-b085-f951fc413e77",
+          "created_at": "2026-11-30T05:12:50.643641Z",
+          "environment": "development",
+          "hash": "SHA-256",
+          "previous": {
+            "checkpoint_id": "303ddd74-ceed-4521-8282-ff142c8f2457",
+            "statement_sha256": "405194c0486a0808c4dc848da870a7f309c3b213846c15fc295db29952d2ba9a"
+          },
+          "public_leaf_rule": "public Scan tree: RFC 9162 over the leaves in the order they were added; leaf = the RFC 8785 (JCS) UTF-8 bytes of {type, repository, github_repository_id, commit, run_id, statement_sha256, scanned_at}",
+          "public_tree_root": "9e04f597045ba2793e631ae7db7e337b365c05603c5ea1116a600aee0818c1e8",
+          "public_tree_size": 16,
+          "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+          "sequence": 12,
+          "type": "https://provancelabs.org/provenance/checkpoint/v2"
+        },
+        "statement_sha256": "1125f0c7306a7e754151ef62656fcaedf3487f7abf4de55cd5fce9e0ecf20449",
+        "signature": {
+          "value": "BWcPgkPebaZmzIsP+ov/fk6LJcYYAU4wBXrcELOvREUzavK40gdxLwnVkJ7gxn4due/WKniHm/C/nqDo7OqjAg==",
+          "key_id": "9ff9055a2487a946",
+          "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+          "algorithm": "Ed25519",
+          "signed_content": "RFC 8785 (JCS) canonical form of the checkpoint statement",
+          "canonicalization": "RFC 8785 (JCS)"
+        },
+        "key_id": "9ff9055a2487a946",
+        "tsa": {
+          "status": "timestamped",
+          "url": "http://127.0.0.1:61847/tsr",
+          "gen_time": "2026-11-30T05:12:50+00:00",
+          "serial": "1001",
+          "policy": "1.3.6.1.4.1.4146.2.3",
+          "nonce": 9010741559915935909,
+          "tsa_certificate_sha256": "5780e7cbf8a256c35bbf3b7d84f5c98405310edd1b5ba055ba14ab1ee37a1b5e",
+          "error": null,
+          "imprint": {
+            "hash": "SHA-256",
+            "of": "the RFC 8785 (JCS) bytes of the statement",
+            "value": "1125f0c7306a7e754151ef62656fcaedf3487f7abf4de55cd5fce9e0ecf20449"
+          },
+          "token": "MIIDLQYJKoZIhvcNAQcCoIIDHjCCAxoCAQMxDTALBglghkgBZQMEAgEwcQYLKoZIhvcNAQkQAQSgYgRgMF4CAQEGCSsGAQQBoDICAzAvMAsGCWCGSAFlAwQCAQQgESXwxzBqfnVBUe9iZW/K7fNIf3q/TeVc1fzp4OzyBEkCAgPpGA8yMDI2MTEzMDA1MTI1MFoCCH0MlbUxo3iloIIBXzCCAVswggEBoAMCAQICFAMOUZtlkE9F39TrWXL7/919dl4uMAoGCCqGSM49BAMCMCExHzAdBgNVBAMMFlByb3ZhbmNlIFRlc3QgVFNBIFJvb3QwIBcNMjYxMTI5MDUxMjUwWhgPMjEyNjExMDYwNTEyNTBaMBwxGjAYBgNVBAMMEVByb3ZhbmNlIFRlc3QgVFNBMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEuautuxmNmRrterijzy8qIcleSHrquvOU9yYj00B5nrTRPSS0IJbyrjtWJZjejYh3UJfs3kYYZwSMMEuT/HHd3qMaMBgwFgYDVR0lAQH/BAwwCgYIKwYBBQUHAwgwCgYIKoZIzj0EAwIDSAAwRQIgXX5879giO+HgMY35xC6GG1TlZ+mpic+FiXhMToX5qD0CIQDfSg9Pn9itqwvQellLGYeUiPnHIl2i2GmGkid0c77c6jGCAS4wggEqAgEBMDkwITEfMB0GA1UEAwwWUHJvdmFuY2UgVGVzdCBUU0EgUm9vdAIUAw5Rm2WQT0Xf1OtZcvv/3X12Xi4wCwYJYIZIAWUDBAIBoIGGMBoGCSqGSIb3DQEJAzENBgsqhkiG9w0BCRABBDAvBgkqhkiG9w0BCQQxIgQg00cIvGQrxVWKeChwv3cjKd6Ad4L5tQxk8QOg6q+G6JAwNwYLKoZIhvcNAQkQAi8xKDAmMCQwIgQgV4Dny/iiVsNbvzt9hPXJhAUxDt0bW6BVuhSrHuN6G14wCgYIKoZIzj0EAwIESDBGAiEAobO5gDK75rQPopSoxs5S+m/f8kygLFMXEdt0T2UFBBYCIQD0fjg5IpCFH+fUhPPY9stG/gACNZ4EPa5UZNejaMkjBA=="
+        },
+        "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+        "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+        "chains": [
+          {
+            "tenant_id": "3fa7e1a5-c4ec-4c0b-9884-156fa9d6efbe",
+            "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+            "head_seq": 210,
+            "head_hash": "f16abcf5eb4ed3acb6f88288c3662ad29ed2867a197e53afa81fb6a764671851",
+            "tree_size": 8,
+            "tree_root": "dd9a94b8d2e19562c1f4bac373b617b7170842f6cca66607650325357a857433",
+            "leaf_index": 11,
+            "path": [
+              "5bb3267725372d2467cc419802f1fad49222ba3c24e4092e607911c02a9b5fef",
+              "a4b5ec6f300516dfcf2070965f0fc92e093f02467fb85994970abe649c1ed403",
+              "59df379bceba35c41f0559ebd57cbb9b06a91d01ed1a461239c6899954681e2c",
+              "93c565657df62552e0f1ad05dd17327a4b466c27b84232f64d24fbcca407cab3",
+              "25d0bfcd429b35bb4c2e02f3898f57a0ad584d355192ff4e0e3ba26cc56cdf67",
+              "f5fedfa23b9aef6a9faff7dc9e2bb5379f36250a893b489a2ac2bd8094dcfb9f"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "action": "close",
+      "state": "closed",
+      "body": {
+        "incident_id": "0b78e6f8-8ff4-4ed6-93a6-c2d5653d929a",
+        "seq": 4,
+        "action": "close",
+        "state": "closed",
+        "clock_version": "1",
+        "classification": null,
+        "subtype": null,
+        "reason_code": null,
+        "reason_sha256": null,
+        "report": null,
+        "corrective_measure_at": null,
+        "links": {}
+      },
+      "record": {
+        "position": 6,
+        "seq": 208,
+        "record_id": "b48e3a9e-53e0-4982-aa5d-22ee33744aef",
+        "record_hash": "eee34f300c59b12d598442d76e483c39dda251be1e00e141dd955c2733972b6a",
+        "record": {
+          "format_version": 2,
+          "record_id": "b48e3a9e-53e0-4982-aa5d-22ee33744aef",
+          "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+          "tenant_id": "3fa7e1a5-c4ec-4c0b-9884-156fa9d6efbe",
+          "prev_hash": "51cc2d863490b16dc33e149fd0d958300b8ddea2d1e12b20d79773a1fe9695ad",
+          "record_type": "monitor_incident",
+          "recorded_at": "2026-11-30T05:12:50.626038Z",
+          "subject": {
+            "id": "80e29568-7cbc-4562-b27d-8b2022315f70",
+            "kind": "monitor_incident_event",
+            "sha256": "ced809b98ba58a271dc9d74389606a3b39a2346ff039a64922e9d0d4b10df5d5",
+            "version": 4
+          },
+          "activity": {
+            "kind": "monitor_incident_close",
+            "tool": {
+              "git_sha": null,
+              "service": "provance-api",
+              "version": "2.0.0a0"
+            },
+            "context": {
+              "incident_id": "0b78e6f8-8ff4-4ed6-93a6-c2d5653d929a"
+            },
+            "batch_id": null,
+            "ended_at": null,
+            "started_at": null
+          },
+          "inputs": [],
+          "model_call": null,
+          "policies": [],
+          "actor": {
+            "id": "e5605a29-e99c-408b-912a-a02921d7270d",
+            "type": "user",
+            "on_behalf_of": null
+          },
+          "outcome": {
+            "state": "closed",
+            "subtype": null,
+            "report_kind": null,
+            "clock_version": "1",
+            "classification": null
+          }
+        }
+      },
+      "chain": {
+        "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+        "tree_size": 8,
+        "tree_root": "dd9a94b8d2e19562c1f4bac373b617b7170842f6cca66607650325357a857433",
+        "leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+        "path": [
+          "f85908ba5506bc5caa0e268fac90f343bdfdb2b70b059c79fa2e7df343169221",
+          "531a4b2ff57d286418e01368321bc6d2e15ccae0d4c4a71271511fed2bdae950",
+          "a6d4a82e8926501a861460e165719007eb36bf7d866c6233b805b66303c2bcac"
+        ]
+      },
+      "checkpoint": {
+        "checkpoint_id": "f6b5175e-fdad-451a-b085-f951fc413e77",
+        "sequence": 12,
+        "trigger": "evidence",
+        "created_at": "2026-11-30T05:12:50.639464+00:00",
+        "statement": {
+          "chain_count": 48,
+          "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+          "chains_root": "64fd47527d1cdba9b0332e16869a2de9dc21243288d71ba40cf6d603f58a2f6a",
+          "checkpoint_id": "f6b5175e-fdad-451a-b085-f951fc413e77",
+          "created_at": "2026-11-30T05:12:50.643641Z",
+          "environment": "development",
+          "hash": "SHA-256",
+          "previous": {
+            "checkpoint_id": "303ddd74-ceed-4521-8282-ff142c8f2457",
+            "statement_sha256": "405194c0486a0808c4dc848da870a7f309c3b213846c15fc295db29952d2ba9a"
+          },
+          "public_leaf_rule": "public Scan tree: RFC 9162 over the leaves in the order they were added; leaf = the RFC 8785 (JCS) UTF-8 bytes of {type, repository, github_repository_id, commit, run_id, statement_sha256, scanned_at}",
+          "public_tree_root": "9e04f597045ba2793e631ae7db7e337b365c05603c5ea1116a600aee0818c1e8",
+          "public_tree_size": 16,
+          "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+          "sequence": 12,
+          "type": "https://provancelabs.org/provenance/checkpoint/v2"
+        },
+        "statement_sha256": "1125f0c7306a7e754151ef62656fcaedf3487f7abf4de55cd5fce9e0ecf20449",
+        "signature": {
+          "value": "BWcPgkPebaZmzIsP+ov/fk6LJcYYAU4wBXrcELOvREUzavK40gdxLwnVkJ7gxn4due/WKniHm/C/nqDo7OqjAg==",
+          "key_id": "9ff9055a2487a946",
+          "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+          "algorithm": "Ed25519",
+          "signed_content": "RFC 8785 (JCS) canonical form of the checkpoint statement",
+          "canonicalization": "RFC 8785 (JCS)"
+        },
+        "key_id": "9ff9055a2487a946",
+        "tsa": {
+          "status": "timestamped",
+          "url": "http://127.0.0.1:61847/tsr",
+          "gen_time": "2026-11-30T05:12:50+00:00",
+          "serial": "1001",
+          "policy": "1.3.6.1.4.1.4146.2.3",
+          "nonce": 9010741559915935909,
+          "tsa_certificate_sha256": "5780e7cbf8a256c35bbf3b7d84f5c98405310edd1b5ba055ba14ab1ee37a1b5e",
+          "error": null,
+          "imprint": {
+            "hash": "SHA-256",
+            "of": "the RFC 8785 (JCS) bytes of the statement",
+            "value": "1125f0c7306a7e754151ef62656fcaedf3487f7abf4de55cd5fce9e0ecf20449"
+          },
+          "token": "MIIDLQYJKoZIhvcNAQcCoIIDHjCCAxoCAQMxDTALBglghkgBZQMEAgEwcQYLKoZIhvcNAQkQAQSgYgRgMF4CAQEGCSsGAQQBoDICAzAvMAsGCWCGSAFlAwQCAQQgESXwxzBqfnVBUe9iZW/K7fNIf3q/TeVc1fzp4OzyBEkCAgPpGA8yMDI2MTEzMDA1MTI1MFoCCH0MlbUxo3iloIIBXzCCAVswggEBoAMCAQICFAMOUZtlkE9F39TrWXL7/919dl4uMAoGCCqGSM49BAMCMCExHzAdBgNVBAMMFlByb3ZhbmNlIFRlc3QgVFNBIFJvb3QwIBcNMjYxMTI5MDUxMjUwWhgPMjEyNjExMDYwNTEyNTBaMBwxGjAYBgNVBAMMEVByb3ZhbmNlIFRlc3QgVFNBMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEuautuxmNmRrterijzy8qIcleSHrquvOU9yYj00B5nrTRPSS0IJbyrjtWJZjejYh3UJfs3kYYZwSMMEuT/HHd3qMaMBgwFgYDVR0lAQH/BAwwCgYIKwYBBQUHAwgwCgYIKoZIzj0EAwIDSAAwRQIgXX5879giO+HgMY35xC6GG1TlZ+mpic+FiXhMToX5qD0CIQDfSg9Pn9itqwvQellLGYeUiPnHIl2i2GmGkid0c77c6jGCAS4wggEqAgEBMDkwITEfMB0GA1UEAwwWUHJvdmFuY2UgVGVzdCBUU0EgUm9vdAIUAw5Rm2WQT0Xf1OtZcvv/3X12Xi4wCwYJYIZIAWUDBAIBoIGGMBoGCSqGSIb3DQEJAzENBgsqhkiG9w0BCRABBDAvBgkqhkiG9w0BCQQxIgQg00cIvGQrxVWKeChwv3cjKd6Ad4L5tQxk8QOg6q+G6JAwNwYLKoZIhvcNAQkQAi8xKDAmMCQwIgQgV4Dny/iiVsNbvzt9hPXJhAUxDt0bW6BVuhSrHuN6G14wCgYIKoZIzj0EAwIESDBGAiEAobO5gDK75rQPopSoxs5S+m/f8kygLFMXEdt0T2UFBBYCIQD0fjg5IpCFH+fUhPPY9stG/gACNZ4EPa5UZNejaMkjBA=="
+        },
+        "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+        "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+        "chains": [
+          {
+            "tenant_id": "3fa7e1a5-c4ec-4c0b-9884-156fa9d6efbe",
+            "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+            "head_seq": 210,
+            "head_hash": "f16abcf5eb4ed3acb6f88288c3662ad29ed2867a197e53afa81fb6a764671851",
+            "tree_size": 8,
+            "tree_root": "dd9a94b8d2e19562c1f4bac373b617b7170842f6cca66607650325357a857433",
+            "leaf_index": 11,
+            "path": [
+              "5bb3267725372d2467cc419802f1fad49222ba3c24e4092e607911c02a9b5fef",
+              "a4b5ec6f300516dfcf2070965f0fc92e093f02467fb85994970abe649c1ed403",
+              "59df379bceba35c41f0559ebd57cbb9b06a91d01ed1a461239c6899954681e2c",
+              "93c565657df62552e0f1ad05dd17327a4b466c27b84232f64d24fbcca407cab3",
+              "25d0bfcd429b35bb4c2e02f3898f57a0ad584d355192ff4e0e3ba26cc56cdf67",
+              "f5fedfa23b9aef6a9faff7dc9e2bb5379f36250a893b489a2ac2bd8094dcfb9f"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "verify": {
+    "keys": "GET /v1/engine/provenance/public-key",
+    "record": "record.record.subject.sha256 is the SHA-256 of the RFC 8785 form of each action's body; the record's hash is on the chain path and the chain under the checkpoint",
+    "checkpoint": "Ed25519 over the RFC 8785 form of checkpoint.statement; its RFC 3161 token over the statement's SHA-256"
+  }
+}

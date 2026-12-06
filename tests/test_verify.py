@@ -1,4 +1,4 @@
-"""provance-verify against real bundles made by provance-api's tests (tests/fixtures), and a
+"""provance-verify against real bundles made by provance-api's tests (conformance/), and a
 tampered copy for every layer.
 
 Two kinds of tampering:
@@ -15,7 +15,15 @@ The fixtures are regenerated with PROVANCE_WRITE_BUNDLE_FIXTURES=<dir> on
 provance-api's tests/synthetic/test_evidence_bundle.py and
 tests/formatter/test_output_seals.py (export-formats: an export in Provance
 JSONL, CSV, Markdown, Bedrock and OpenAI formats; export-parquet: the same
-with a Parquet file, whose leaves are its rows).
+with a Parquet file, whose leaves are its rows, written again after A-218 (SDK-021),
+so it names the current predicates and is not one of ``any_bundle``'s legacy sets,
+and its seal says line_or_row (SDK-020); export-xlsx: JSONL, Parquet and
+an Excel workbook, whose leaves are its rows, one per turn; made after A-218, so
+it names the current predicates and is not one of ``any_bundle``'s legacy sets) and
+tests/engine/test_studio_evidence_bundle.py (studio: an Engine Studio chain of
+thread_message and human_decision records with artifact records as leaves,
+and the thread_message conformance vector, STUDIO-009; made after A-218, so not
+one of ``any_bundle``'s legacy sets).
 """
 
 from __future__ import annotations
@@ -38,7 +46,7 @@ from provance_verify.bundle import GENERATION_PREDICATE, OUTPUT_PREDICATE, Bundl
 from provance_verify.jcs import canonicalize
 from provance_verify.seal import verify_seal
 
-FIXTURES = Path(__file__).parent / "fixtures"
+FIXTURES = Path(__file__).parent.parent / "conformance"
 
 
 def _set(name: str) -> dict[str, Path]:
@@ -142,7 +150,7 @@ def _write(path: Path, value) -> Path:
     return path
 
 
-@pytest.fixture(params=["export", "export-consistency", "export-labelled", "export-formats", "export-parquet", "batch"])
+@pytest.fixture(params=["export", "export-consistency", "export-labelled", "export-formats", "batch"])
 def any_bundle(request) -> World:
     return World(request.param)
 
@@ -180,6 +188,20 @@ def test_an_export_in_several_formats_verifies_every_line_of_every_file():
     report = world.verify(require_timestamp=True)
     assert report.valid, report.failures
     assert report.summary[0].startswith("All 23 exported line(s) are covered by the signed seal")
+
+
+def test_a_failed_check_prints_no_success_wording(capsys):
+    """SDK-011: nothing under NOT VERIFIED says the lines are covered or match."""
+    world = World("export")
+    record = world.records_file()
+    world.put(record, world.files[record].replace(b'"', b"'", 1))
+    report = world.verify()
+    assert not report.valid
+    assert report.summary == []
+    cli._print(report, as_json=False)
+    out = capsys.readouterr().out
+    assert out.startswith("NOT VERIFIED")
+    assert "are covered by the signed seal" not in out and "match the export archive" not in out
 
 
 def _verify_with_archive(world: World, archive: bytes):
@@ -234,6 +256,115 @@ def test_without_pyarrow_parquet_rows_are_reported_not_passed_silently(monkeypat
     report = _verify_with_archive(world, world.archive)
     assert report.valid
     assert any("provance-verify[parquet]" in w for w in report.warnings)
+
+
+def test_an_export_with_excel_verifies_its_rows_beside_parquet():
+    """An Excel workbook's leaves are its rows, one per turn, read by the file's declared format (EXP-010);
+    the Parquet file beside it is read by its own format."""
+    world = World("export-xlsx")
+    report = world.verify(require_timestamp=True)
+    assert report.valid, report.failures
+    assert not report.warnings
+    lines = json.loads(world.files["lines.json"])["lines"]
+    rows = [x["row"] for x in lines if x["file"] == "ds_xlsx.xlsx"]
+    assert len(rows) > 1 and rows == list(range(1, len(rows) + 1))
+    assert [x["row"] for x in lines if x["file"] == "ds_parquet.parquet"] == [1]
+    declared = {f["path"]: f["format"] for f in world.json("manifest.json")["subject"]["export"]["files"]}
+    assert (declared["ds_xlsx.xlsx"], declared["ds_parquet.parquet"]) == ("xlsx", "parquet")
+
+
+def _changed_workbook(data: bytes, value: str) -> bytes:
+    from openpyxl import load_workbook
+
+    workbook = load_workbook(io.BytesIO(data))
+    workbook["conversations"].cell(row=2, column=4).value = value
+    buffer = io.BytesIO()
+    workbook.save(buffer)
+    return buffer.getvalue()
+
+
+def test_a_changed_excel_row_is_caught():
+    world = World("export-xlsx")
+    members = _files(world.archive)
+    members["ds_xlsx.xlsx"] = _changed_workbook(members["ds_xlsx.xlsx"], "changed")
+    tampered = _zip(members)
+    from provance_verify.bundle import Report, _check_archive
+
+    report = Report()
+    lines = json.loads(world.files["lines.json"])["lines"]
+    export = world.json("manifest.json")["subject"]["export"]
+    # The archive's and the file's own hashes already differ; compare the rows as if they did not.
+    files = [{**f, "sha256": _sha(members[f["path"]])} for f in export["files"]]
+    _check_archive(tampered, {"archive_sha256": _sha(tampered), "files": files}, lines, {}, report)
+    assert report.failures["lines"] == ["ds_xlsx.xlsx row 1 in the archive is not the sealed row"]
+    assert not _verify_with_archive(world, tampered).valid
+
+
+def test_a_workbook_is_never_read_as_parquet_nor_parquet_as_a_workbook():
+    """The reader follows the file's name, as the producer's does (SDK-016): a declared format must agree
+    with it, a file with rows must be a table by its name, and a table's leaves are never its lines."""
+    world = World("export-xlsx")
+    from provance_verify.bundle import Report, _check_archive
+
+    lines = json.loads(world.files["lines.json"])["lines"]
+    export = world.json("manifest.json")["subject"]["export"]
+    swapped = [{**f, "format": {"xlsx": "parquet", "parquet": "xlsx"}.get(f["format"], f["format"])}
+               for f in export["files"]]
+    report = Report()
+    _check_archive(world.archive, {"archive_sha256": _sha(world.archive), "files": swapped}, lines, {}, report)
+    assert "ds_xlsx.xlsx is declared as parquet, but its name makes it xlsx" in report.failures["lines"]
+    assert "ds_parquet.parquet is declared as xlsx, but its name makes it parquet" in report.failures["lines"]
+    # No declared format (bundles made before formats were declared): the name decides, never a default.
+    undeclared = [{k: v for k, v in f.items() if k != "format"} for f in export["files"]]
+    report = Report()
+    _check_archive(world.archive, {"archive_sha256": _sha(world.archive), "files": undeclared}, lines, {}, report)
+    assert report.valid, report.failures
+    # Rows in a file that is not a table by its name; lines in a file that is.
+    renamed = [{**x, "file": "ds_xlsx.csv"} if x["file"] == "ds_xlsx.xlsx" else x for x in lines]
+    as_lines = [{k: v for k, v in x.items() if k != "row"} | {"line": x["row"]} if x["file"] == "ds_parquet.parquet"
+                else x for x in lines]
+    for changed, message in ((renamed, "ds_xlsx.csv has rows but is not a binary table file (.parquet or .xlsx)"),
+                             (as_lines, "ds_parquet.parquet is a binary table: its leaves are rows, not lines")):
+        report = Report()
+        _check_archive(world.archive, {"archive_sha256": _sha(world.archive), "files": undeclared}, changed, {},
+                       report)
+        assert message in report.failures["lines"]
+
+
+def test_a_parquet_file_without_the_export_schema_is_not_the_sealed_table():
+    """SDK-016: the verifier checks the Parquet schema, as the producer does when it reads rows back."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from provance_verify import tables
+
+    world = World("export-parquet")
+    data = _files(world.archive)["ds_parquet.parquet"]
+    table = pq.read_table(io.BytesIO(data))
+    assert len(tables.row_leaves("parquet", data)) == table.num_rows
+    buffer = io.BytesIO()
+    pq.write_table(table.cast(table.schema.set(3, pa.field("risk_tier", pa.int32()))), buffer)
+    with pytest.raises(tables.TableError, match="not the export's Parquet schema"):
+        tables.row_leaves("parquet", buffer.getvalue())
+    assert (tables.format_of("a/B.PARQUET"), tables.format_of("x.xlsx"), tables.format_of("x.jsonl"),
+            tables.format_of("parquet")) == ("parquet", "xlsx", None, None)
+
+
+def test_without_openpyxl_excel_rows_are_reported_not_passed_silently(monkeypatch):
+    import builtins
+
+    real_import = builtins.__import__
+
+    def no_openpyxl(name, *args, **kwargs):
+        if name.startswith("openpyxl"):
+            raise ImportError(name)
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", no_openpyxl)
+    world = World("export-xlsx")
+    report = _verify_with_archive(world, world.archive)
+    assert report.valid
+    assert any("provance-verify[xlsx]" in w for w in report.warnings)
 
 
 def test_the_cli_answers_0_1_and_2(export, tmp_path, capsys):
@@ -632,18 +763,132 @@ def test_not_a_bundle():
 # ---------------------------------------------------------------------------
 
 
+def _seal_set(name: str):
+    paths = _set(name)
+    expect = json.loads(paths["expect.json"].read_text())
+    files = [(n, paths[n].read_bytes()) for n in expect["files"]]
+    return paths, keyset.load_key_set(paths["provance-keys.json"]), json.loads(paths["seal.json"].read_text()), files
+
+
 def test_a_convert_seal_verifies_against_its_output_and_catches_a_change():
-    paths = _set("convert")
-    trusted = keyset.load_key_set(paths["provance-keys.json"])
-    seal = json.loads(paths["seal.json"].read_text())
-    body = paths["output.jsonl"].read_bytes()
-    assert verify_seal(seal, [body], trusted_keys=trusted).valid
-    assert _failed(verify_seal(seal, [body.replace(b"assistant", b"Assistant", 1)], trusted_keys=trusted)) == {"lines"}
+    paths, trusted, seal, files = _seal_set("convert")
+    ((name, body),) = files
+    assert verify_seal(seal, files, trusted_keys=trusted).valid
+    changed = [(name, body.replace(b"assistant", b"Assistant", 1))]
+    assert _failed(verify_seal(seal, changed, trusted_keys=trusted)) == {"lines"}
     forged = copy.deepcopy(seal)
     forged["statement"]["tree_size"] = forged["tree_size"] = 1
-    assert "seal" in _failed(verify_seal(forged, [body], trusted_keys=trusted))
+    assert "seal" in _failed(verify_seal(forged, files, trusted_keys=trusted))
     assert cli.main(["--seal", str(paths["seal.json"]), "--keys", str(paths["provance-keys.json"]),
                      str(paths["output.jsonl"])]) == 0
+
+
+@pytest.mark.parametrize("name", ["convert-xlsx", "dispatch-tables"])
+def test_a_seal_over_parquet_and_excel_outputs_verifies_row_by_row(name, capsys):
+    """SDK-012: a .parquet or .xlsx file's leaves are its rows, read back as the producer seals them;
+    any other file's are its lines. The files are given in delivered order."""
+    paths, trusted, seal, files = _seal_set(name)
+    report = verify_seal(seal, files, trusted_keys=trusted)
+    assert report.valid, report.failures
+    assert "row(s)" in report.summary[0]
+    assert cli.main(["--seal", str(paths["seal.json"]), "--keys", str(paths["provance-keys.json"]),
+                     *(str(paths[n]) for n, _ in files)]) == 0
+    assert capsys.readouterr().out.startswith("VERIFIED")
+    # Out of order, or one file's rows read as lines, it is not what was sealed.
+    if len(files) > 1:
+        assert _failed(verify_seal(seal, list(reversed(files)), trusted_keys=trusted)) == {"lines"}
+    table_name, table_body = next((n, b) for n, b in files if n.endswith(".xlsx"))
+    as_text = [(n + ".bin" if n == table_name else n, b) for n, b in files]
+    assert _failed(verify_seal(seal, as_text, trusted_keys=trusted)) == {"lines"}
+    changed = [(n, _changed_workbook(b, "changed") if n == table_name else b) for n, b in files]
+    assert _failed(verify_seal(seal, changed, trusted_keys=trusted)) == {"lines"}
+    misnamed = [(n[:-5] + ".parquet" if n == table_name else n, b) for n, b in files]
+    report = verify_seal(seal, misnamed, trusted_keys=trusted)
+    assert any("is not a readable Parquet file" in f for f in report.failures["lines"])
+
+
+def test_output_seals_say_line_or_row_and_seals_stored_before_say_jsonl_line_for_the_same_leaves(capsys):
+    """SDK-020: an output seal's leaves are lines and table rows (line_or_row). Seals stored before the API's
+    migration 211 keep their signed label jsonl_line for the same leaves; both verify by the same rule."""
+    for name in ("convert-xlsx", "dispatch-tables"):
+        _, trusted, seal, files = _seal_set(name)
+        assert seal["leaf_kind"] == seal["statement"]["leaf_kind"] == "line_or_row", name
+        report = verify_seal(seal, files, trusted_keys=trusted)
+        assert report.valid and len(report.summary) == 1, (name, report.failures)
+    paths, trusted, seal, files = _seal_set("dispatch-tables-jsonl-line")
+    assert seal["leaf_kind"] == seal["statement"]["leaf_kind"] == "jsonl_line"
+    assert {n.rsplit(".", 1)[-1] for n, _ in files} == {"jsonl", "parquet", "xlsx"}  # table rows under the old label
+    report = verify_seal(seal, files, trusted_keys=trusted)
+    assert report.valid, report.failures
+    assert "the label output seals had before SDK-020" in report.summary[1]
+    for name in ("export", "export-xlsx"):  # bundles sealed before it, Excel and Parquet rows included
+        world = World(name)
+        assert world.json("seal.json")["leaf_kind"] == "jsonl_line" and world.verify().valid, name
+    world = World("export-parquet")
+    assert world.json("seal.json")["leaf_kind"] == "line_or_row" and world.verify(require_timestamp=True).valid
+
+
+def _resigned_seal(seal: dict, insider_key: Ed25519PrivateKey, key_id: str, **statement) -> dict:
+    forged = copy.deepcopy(seal)
+    forged["statement"].update(statement)
+    forged["signature"] = {"algorithm": "Ed25519", "key_id": key_id, "canonicalization": "RFC 8785 (JCS)",
+                           "value": base64.b64encode(insider_key.sign(canonicalize(forged["statement"]))).decode()}
+    forged["key_id"] = key_id
+    return forged
+
+
+@pytest.mark.parametrize("statement, unsigned, reason", [
+    ({"leaf_kind": "record_hash"}, None, "a dispatch seal's leaves cannot be record_hash"),
+    ({"leaf_kind": "row"}, None, "a dispatch seal's leaves cannot be row"),
+    ({"scope": "batch"}, None, "a batch seal does not seal files"),
+    ({}, "jsonl_line", "the seal's leaf kind is not the one its statement signed"),
+])
+def test_a_seal_whose_leaf_kind_its_scope_never_seals_fails_even_when_re_signed(statement, unsigned, reason):
+    _, trusted, seal, files = _seal_set("dispatch-tables")
+    private = Ed25519PrivateKey.generate()
+    key_id = keyset.key_id_for(private.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw))
+    trusted = {**trusted, key_id: keyset.TrustedKey(key_id, private.public_key(), "current", None)}
+    forged = _resigned_seal(seal, private, key_id, **statement)
+    forged["leaf_kind"] = unsigned or forged["statement"]["leaf_kind"]
+    report = verify_seal(forged, files, trusted_keys=trusted)
+    assert _failed(report) == {"seal"} and any(reason in f for f in report.failures["seal"]), report.failures
+
+
+def test_a_bundle_seal_relabelled_and_re_signed_fails_its_seal_layer():
+    """An export seal re-signed as record_hash, or a batch seal as line_or_row, is refused at layer seal."""
+    for name, kind in (("export-parquet", "record_hash"), ("batch", "line_or_row")):
+        world = World(name)
+        insider = Insider(world)
+        seal = world.json("seal.json")
+        seal["statement"]["leaf_kind"] = seal["leaf_kind"] = kind
+        seal["signature"] = insider.sign(seal["statement"])
+        world.put("seal.json", seal)
+        insider.resign_manifest()
+        report = insider.verify()
+        assert "seal" in report.failures, (name, report.failures)
+        assert any("leaves cannot be" in f for f in report.failures["seal"]), report.failures
+
+
+def test_a_seal_over_a_table_needs_its_reader_installed(monkeypatch, capsys):
+    """Without pyarrow, a Parquet output cannot be checked: an input error (exit 2), never a pass."""
+    import builtins
+
+    from provance_verify import tables
+
+    real_import = builtins.__import__
+
+    def no_pyarrow(name, *args, **kwargs):
+        if name.startswith("pyarrow"):
+            raise ImportError(name)
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", no_pyarrow)
+    paths, trusted, seal, files = _seal_set("dispatch-tables")
+    with pytest.raises(tables.ReaderMissing, match=r"provance-verify\[parquet\]"):
+        verify_seal(seal, files, trusted_keys=trusted)
+    assert cli.main(["--seal", str(paths["seal.json"]), "--keys", str(paths["provance-keys.json"]),
+                     *(str(paths[n]) for n, _ in files)]) == 2
+    assert "provance-verify[parquet]" in capsys.readouterr().err
 
 
 # ---------------------------------------------------------------------------
@@ -671,3 +916,92 @@ def test_merkle_root_and_proofs():
     # PROOF(4, D[7]) = [MTH(4..7)] (4 is a power of two: the old root is the first node)
     assert merkle.verify_consistency(4, 7, left, merkle.root(leaves), [right])
     assert not merkle.verify_consistency(4, 7, left, merkle.root(leaves), [left])
+
+
+# ---------------------------------------------------------------------------
+# Engine Studio records (STUDIO-009)
+# ---------------------------------------------------------------------------
+
+
+def test_a_studio_chain_verifies_and_a_changed_thread_message_is_caught():
+    studio = World("studio")
+    report = studio.verify(require_timestamp=True)
+    assert report.valid, report.failures
+    records = studio.records()
+    assert {r["record"]["record_type"] for r in records} >= {"thread_message", "human_decision"}
+
+    insider = Insider(studio)
+    target = next(r for r in records if r["record"]["record_type"] == "thread_message")
+    target["record"]["subject"]["sha256"] = "0" * 64
+    studio.put_records(records)
+    insider.resign_manifest()
+    assert "records" in _failed(insider.verify())
+
+
+def test_the_thread_message_conformance_vector():
+    vector = json.loads((FIXTURES / "studio" / "conformance-thread_message.json").read_text())
+    assert vector["record"]["record_type"] == "thread_message"
+    assert _sha(canonicalize(vector["record"])) == vector["record_hash"]
+    assert "content" not in json.dumps(vector["record"]["outcome"])  # hashes only, never the message text
+
+
+# ---------------------------------------------------------------------------
+# One rule with the API: signature blocks (SDK-013) and timestamp signed attributes (SDK-017)
+# ---------------------------------------------------------------------------
+
+
+def _block_signer():
+    private = Ed25519PrivateKey.generate()
+    key_id = keyset.key_id_for(private.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw))
+    trusted = {key_id: keyset.TrustedKey(key_id, private.public_key(), "current", None)}
+    data = {"type": "example", "n": 1}
+    block = {"algorithm": "Ed25519", "key_id": key_id, "canonicalization": "RFC 8785 (JCS)",
+             "value": base64.b64encode(private.sign(canonicalize(data))).decode()}
+    return private, key_id, trusted, data, block
+
+
+@pytest.mark.parametrize("change, reason", [
+    (lambda b, raw: b, "valid"),
+    (lambda b, raw: {**b, "value": f" {b['value']}\n"}, "valid"),  # surrounding white space, as the API strips it
+    (lambda b, raw: {k: v for k, v in b.items() if k != "canonicalization"}, "malformed"),  # the pre-JCS form
+    (lambda b, raw: {k: v for k, v in b.items() if k != "key_id"} | {"public_key": raw}, "malformed"),
+    (lambda b, raw: {**b, "value": base64.b64encode(b"x" * 63).decode()}, "malformed"),  # not 64 bytes
+    (lambda b, raw: {**b, "key_id": "0" * 16, "value": base64.b64encode(b"x" * 65).decode()}, "malformed"),
+    (lambda b, raw: {**b, "value": 12}, "malformed"),
+    (lambda b, raw: {**b, "key_id": "0" * 16}, "unknown_key"),
+    (lambda b, raw: {**b, "value": base64.b64encode(b"x" * 64).decode()}, "bad_signature"),
+])
+def test_signature_blocks_get_the_apis_reasons_in_the_apis_order(change, reason):
+    """SDK-013: one behaviour with provance-api keys.verify_signature: no other canonicalization, no
+    public_key naming, and a signature that is not 64 bytes is malformed before its key is looked up."""
+    private, key_id, trusted, data, block = _block_signer()
+    raw = base64.b64encode(private.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)).decode()
+    assert keyset.verify_block(data, change(block, raw), trusted, signed_at=None).reason == reason
+    # A DSSE signature (raw bytes) that is not 64 bytes is malformed too.
+    assert keyset.verify_bytes(key_id, b"x" * 63, b"pae", trusted, signed_at=None).reason == "malformed"
+
+
+def test_signed_attributes_are_checked_in_their_der_form_whatever_form_they_are_sent_in():
+    """SDK-017: the producer's rule (provance-api tsa.verify_token re-encodes): the signature covers the
+    DER of the signed attributes. The vector set tsa-non-der has a token whose attributes are sent out of
+    DER order, signed over their DER (valid) and over the bytes as sent (bad_signature)."""
+    from provance_verify import der
+
+    paths = _set("tsa-non-der")
+    expect = json.loads(paths["expect.json"].read_text())
+    digest = bytes.fromhex(expect["digest"])
+    for name, want in expect["tokens"].items():
+        roots = tsa.load_certificates([str(paths[want["tsa_cert"]])])
+        token = paths[name].read_bytes()
+        if want["valid"]:
+            assert tsa.verify_token(token, digest=digest, nonce=expect["nonce"], trusted=roots).nonce == 7
+        else:
+            with pytest.raises(tsa.TokenError) as e:
+                tsa.verify_token(token, digest=digest, nonce=expect["nonce"], trusted=roots)
+            assert e.value.reason == want["reason"]
+    # DER SET OF order: by encoding, the shorter padded with zero octets; the shortest lengths.
+    assert der.set_of([b"\x04\x01\x02", b"\x04\x01\x01", b"\x02\x01\x05"]) == bytes.fromhex("3109020105040101040102")
+    assert der.encode(der.OCTET_STRING, b"a" * 200)[:3] == b"\x04\x81\xc8"
+    for bad in (b"\x06\x02\x2a\x80", b"\x06\x03\x2a\x80\x01"):  # ends inside a subidentifier; a 0x80 padding
+        with pytest.raises(der.DERError):
+            der.oid(der.parse_one(bad))

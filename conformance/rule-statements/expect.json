@@ -1,0 +1,36 @@
+{
+  "kind": "rule_statement",
+  "vectors": {
+    "rule-release.json": {
+      "valid": true,
+      "failed_layers": []
+    },
+    "rule-pack-version.json": {
+      "valid": true,
+      "failed_layers": []
+    },
+    "rule-pack-version-alone.json": {
+      "valid": true,
+      "failed_layers": []
+    },
+    "rule-release-edited-rule.json": {
+      "valid": false,
+      "failed_layers": [
+        "content"
+      ]
+    },
+    "rule-pack-version-edited-member.json": {
+      "valid": false,
+      "failed_layers": [
+        "content",
+        "signature"
+      ]
+    },
+    "rule-pack-version-other-release.json": {
+      "valid": false,
+      "failed_layers": [
+        "release"
+      ]
+    }
+  }
+}

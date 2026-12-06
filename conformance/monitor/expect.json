@@ -1,0 +1,14 @@
+{
+  "kind": "monitor_event_proof",
+  "vectors": [
+    "conformance-monitor_event_proof-before_format.json",
+    "conformance-monitor_event_proof-changed_event.json",
+    "conformance-monitor_event_proof-changed_seal_record.json",
+    "conformance-monitor_event_proof-checkpoint_unknown_key.json",
+    "conformance-monitor_event_proof-forged_chain_path.json",
+    "conformance-monitor_event_proof-forged_path.json",
+    "conformance-monitor_event_proof-other_hour.json",
+    "conformance-monitor_event_proof-unknown_key.json",
+    "conformance-monitor_event_proof.json"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "scan_attestation",
+  "vectors": [
+    "conformance-scan_attestation-before_engine_version.json",
+    "conformance-scan_attestation-cli-allowed.json",
+    "conformance-scan_attestation-cli-before_provenance-allowed.json",
+    "conformance-scan_attestation-cli.json",
+    "conformance-scan_attestation-tampered_predicate.json",
+    "conformance-scan_attestation-v0.json",
+    "conformance-scan_attestation-v1-bad_counts.json",
+    "conformance-scan_attestation-v1-bad_extensions.json",
+    "conformance-scan_attestation-v1-extensions.json",
+    "conformance-scan_attestation-v1-no_obligations.json",
+    "conformance-scan_attestation-wrong_commit.json",
+    "conformance-scan_attestation-wrong_key.json",
+    "conformance-scan_attestation.json",
+    "conformance-scan_public_attestation-anchored-forged_consistency.json",
+    "conformance-scan_public_attestation-anchored-forged_inclusion.json",
+    "conformance-scan_public_attestation-anchored-unknown_key.json",
+    "conformance-scan_public_attestation-anchored-wrong_leaf.json",
+    "conformance-scan_public_attestation-anchored.json",
+    "conformance-scan_public_attestation-before_engine_version.json",
+    "conformance-scan_public_attestation-tampered_predicate.json",
+    "conformance-scan_public_attestation-wrong_key.json",
+    "conformance-scan_public_attestation-wrong_repository.json",
+    "conformance-scan_public_attestation.json"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "format": "provance-scan-public-attestation",
+  "expected": {
+    "repository": "acme-labs/site-f941cb3f",
+    "commit": "0123456789abcdef0123456789abcdef01234567"
+  },
+  "options": {
+    "require_timestamp": true
+  },
+  "tsa_cert": "anchor-tsa.pem",
+  "expect": {
+    "valid": false,
+    "failed_layers": [
+      "anchor"
+    ]
+  },
+  "attestation": {
+    "format": "provance-scan-public-attestation",
+    "format_version": 2,
+    "run_id": "afde5ad7-f147-4689-b425-e0d7c72f69f4",
+    "predicate_type": "https://provancelabs.org/attestations/scan/v1",
+    "key_id": "4641901e9b73903a",
+    "envelope": {
+      "payloadType": "application/vnd.in-toto+json",
+      "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJwcmVkaWNhdGUiOnsiYWlfcHJvdmVuYW5jZSI6eyJhaV9jb21taXRzIjo5LCJhaV9jb21taXRzX25vdF92aWFfcHVsbF9yZXF1ZXN0IjoyLCJjb21taXRzX2luX3JhbmdlIjoyMDAsImdpdF9haV9ub3Rlc19yZWYiOnRydWUsIm1lcmdlX2NvbW1pdHNfc2tpcHBlZCI6Mywibm90ZXNfZm91bmQiOjEyLCJub3Rlc191bnJlYWRhYmxlIjoxLCJwYXJ0aWFsX3JlYXNvbiI6ImNhbGxfbGltaXQiLCJwdWxsX3JlcXVlc3Rfbm90ZXNfZm91bmQiOjMsInJhbmdlX3RydW5jYXRlZCI6dHJ1ZSwic3F1YXNoZWRfYWlfcHVsbF9yZXF1ZXN0cyI6MSwic3RhbGVfYXBwcm92YWxzIjoxLCJzdGF0dXMiOiJwYXJ0aWFsIn0sImN1cnNvcl9hZ2VudF90cmFjZSI6eyJhaV9saW5lcyI6NDAsImh1bWFuX2xpbmVzIjo1LCJtaXhlZF9saW5lcyI6MCwicmVjb3JkcyI6MiwicmVjb3Jkc19zaGEyNTYiOiI3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3IiwicmVjb3Jkc191bnJlYWRhYmxlIjoxLCJzdGF0dXMiOiJmb3VuZCIsInVua25vd25fbGluZXMiOjJ9LCJkZXRlY3Rvcl9lbmdpbmVfdmVyc2lvbiI6IjEuMC4wIiwiZGV0ZWN0b3Jfc2V0X3ZlcnNpb24iOiIxLjIuMCIsImZpbmRpbmdzIjp7ImJ5X2tpbmQiOnsiYWlfc2RrIjoxLCJwcm9tcHRfZmlsZSI6MX0sInNoYTI1NiI6ImM4YTVlZjVmNjFmOWVjN2YwMzE1Y2MyNzZiNTM3YzNiOTVmMDY2ZTc3MWJlZjc4NmI4ODhjZDcyNjI1Nzk3MjAiLCJ0b3RhbCI6Mn0sIm9ibGlnYXRpb25zIjp7ImJ5X29ibGlnYXRpb24iOnsiYWlfbWFya2luZyI6MiwiaHVtYW5fb3ZlcnNpZ2h0Ijo3LCJsb2dnaW5nIjozLCJyZXRlbnRpb24iOjV9LCJieV9zdGF0dXMiOnsibm90X2FwcGxpY2FibGUiOjE3fSwicnVsZV9tYXBfc2hhMjU2IjoiZmVkOTg5NzQzODU4MDJkZjZjOWVlODkxMGQwY2ZhZThkZWY3YmZiMzNjYjc4YWFmMDc2ODFiZjk0YTQ4MzYwYiIsInNldF92ZXJzaW9uIjoiMS42LjAiLCJzaGEyNTYiOiIzNWE3NDU5NmZlYjU5MDRkYjZiYzJmODhlMjM3NmZkZDhmN2YxZDk1YTY3NGEyZDI0OTA2Mjc2ZjM4ZmUyZjMxIiwidG90YWwiOjE3fSwicmVwb3NpdG9yeSI6eyJmdWxsX25hbWUiOiJhY21lLWxhYnMvc2l0ZS1mOTQxY2IzZiIsImdpdGh1Yl9yZXBvc2l0b3J5X2lkIjoyODIwNjE0NjF9LCJydW5faWQiOiJhZmRlNWFkNy1mMTQ3LTQ2ODktYjQyNS1lMGQ3YzcyZjY5ZjQiLCJzYm9tIjp7ImRvY3VtZW50X3NoYTI1NiI6IjBmMTUyOWE1MmJmNGM5NzVmOWNjY2RmMzIwZjA4NDE4MWU4ZDg4NGExOGIzN2UxYTcwOGFkZTBlZjU5Zjg2M2QiLCJzcGVjX3ZlcnNpb24iOiIxLjYifSwic2JvbV9nZW5lcmF0b3JfdmVyc2lvbiI6IjEuMS4wIiwic2Nhbm5lZF9hdCI6IjIwMjYtMTEtMzBUMDQ6NTE6NTUuNjk5NDM2WiIsInNraXBwZWRfbGlua3MiOjAsInRyaWdnZXIiOiJwdXNoIn0sInByZWRpY2F0ZVR5cGUiOiJodHRwczovL3Byb3ZhbmNlbGFicy5vcmcvYXR0ZXN0YXRpb25zL3NjYW4vdjEiLCJzdWJqZWN0IjpbeyJkaWdlc3QiOnsiZ2l0Q29tbWl0IjoiMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2NyJ9LCJuYW1lIjoiZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS9hY21lLWxhYnMvc2l0ZS1mOTQxY2IzZiJ9XX0=",
+      "signatures": [
+        {
+          "keyid": "4641901e9b73903a",
+          "sig": "SCThMU/ur2gQR4cX+6beoFy7aRWA98byotQnuC7O0ya/5VSR/D0NgwNF/HCHo65EaHgtLDxB1RuvfUeD4OdDCA=="
+        }
+      ]
+    },
+    "verify": {
+      "command": "provance-verify <owner>-<repo>-attestation.json --keys provance-keys.json --repository <owner>/<repo>",
+      "keys": "GET /v1/engine/provenance/public-key",
+      "withheld": "The run's scan_attestation record, its inclusion path on the repository's chain and the timestamped checkpoint are not public: they carry the organisation's id (and, for a manual run, the id of the person who started it), which their hashes and signatures cover. The organisation can share the full attestation (GET /v1/scan/runs/{run_id}/attestation), which provance-verify checks to the timestamp."
+    },
+    "anchor": {
+      "leaf": {
+        "type": "https://provancelabs.org/scan/public-leaf/v1",
+        "repository": "git+https://github.com/acme-labs/site-f941cb3f",
+        "github_repository_id": 282061461,
+        "commit": "0123456789abcdef0123456789abcdef01234567",
+        "run_id": "afde5ad7-f147-4689-b425-e0d7c72f69f4",
+        "statement_sha256": "ba20a5e4f8119ea3dc5411a87cbabf0479cc6d87546e336871c559ab520dfa04",
+        "scanned_at": "2026-11-30T04:51:55.699436Z"
+      },
+      "leaf_index": 14,
+      "leaf_rule": "public Scan tree: RFC 9162 over the leaves in the order they were added; leaf = the RFC 8785 (JCS) UTF-8 bytes of {type, repository, github_repository_id, commit, run_id, statement_sha256, scanned_at}",
+      "checkpoint": {
+        "checkpoint_id": "30307ea6-4f21-4dfd-b9f8-b20dfcd77255",
+        "sequence": 8,
+        "statement": {
+          "chain_count": 37,
+          "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+          "chains_root": "24f0a8be2ab45e3efeedbab86466d71385f7605bf644d281a7ca14122cfbfab1",
+          "checkpoint_id": "30307ea6-4f21-4dfd-b9f8-b20dfcd77255",
+          "created_at": "2026-11-30T04:51:55.942918Z",
+          "environment": "development",
+          "hash": "SHA-256",
+          "previous": {
+            "checkpoint_id": "554b4df3-a932-46e0-879d-8ea7978bd231",
+            "statement_sha256": "acfd776d5a481830c3ab8feff20ecd285975a1809c7354d4c5f46b28528d14e1"
+          },
+          "public_leaf_rule": "public Scan tree: RFC 9162 over the leaves in the order they were added; leaf = the RFC 8785 (JCS) UTF-8 bytes of {type, repository, github_repository_id, commit, run_id, statement_sha256, scanned_at}",
+          "public_tree_root": "d3a08bc073233c08fada8bb488c19645eeb1976974a18a9e0c99fc5e568af0ee",
+          "public_tree_size": 15,
+          "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+          "sequence": 8,
+          "type": "https://provancelabs.org/provenance/checkpoint/v2"
+        },
+        "statement_sha256": "2014e7d28e5ff64cba3e61042c979c818fc432668c07ed956bca7a868a75bd6c",
+        "signature": {
+          "value": "iwNm2M/ELGNN0GXDIxZIYZ1dqSmjguD8++7XfF7GBR1hj3oU2QrkmbOL0bkMG8l4gR2ggG/nKhGf5+jqh5QADw==",
+          "key_id": "4641901e9b73903a",
+          "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+          "algorithm": "Ed25519",
+          "signed_content": "RFC 8785 (JCS) canonical form of the checkpoint statement",
+          "canonicalization": "RFC 8785 (JCS)"
+        },
+        "tsa_status": "timestamped",
+        "tsa_nonce": 2816227595734985953,
+        "tsa_token": "MIIDLgYJKoZIhvcNAQcCoIIDHzCCAxsCAQMxDTALBglghkgBZQMEAgEwcQYLKoZIhvcNAQkQAQSgYgRgMF4CAQEGCSsGAQQBoDICAzAvMAsGCWCGSAFlAwQCAQQgIBTn0o5f9ky6PmEELJecgY/EMmaMB+2Va8p6hop1vWwCAgPpGA8yMDI2MTEzMDA0NTE1NVoCCCcVQBPKb6zhoIIBYDCCAVwwggEBoAMCAQICFBVnw9eWf/R5MnxPALF07SEcIqF7MAoGCCqGSM49BAMCMCExHzAdBgNVBAMMFlByb3ZhbmNlIFRlc3QgVFNBIFJvb3QwIBcNMjYxMTI5MDQ1MTU1WhgPMjEyNjExMDYwNDUxNTVaMBwxGjAYBgNVBAMMEVByb3ZhbmNlIFRlc3QgVFNBMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEFljSsZ8K1d+mZS1bDr0Tf55OQrSGi7H4MCe12bdlZBh0179hcTzjal+6lB3pCZciCNqmblCfYNUTVuEG6pb9ZKMaMBgwFgYDVR0lAQH/BAwwCgYIKwYBBQUHAwgwCgYIKoZIzj0EAwIDSQAwRgIhANXF61/WZ3Z+2E3M29B1ljN34eMoAuxSkkZHjo6V344vAiEA32xic4yQoIMAjaGBR/4fQvC0S8ht5L8nq6pfh2t+i+gxggEuMIIBKgIBATA5MCExHzAdBgNVBAMMFlByb3ZhbmNlIFRlc3QgVFNBIFJvb3QCFBVnw9eWf/R5MnxPALF07SEcIqF7MAsGCWCGSAFlAwQCAaCBhjAaBgkqhkiG9w0BCQMxDQYLKoZIhvcNAQkQAQQwLwYJKoZIhvcNAQkEMSIEIM85CK9o0WsBXiwDemZB3HjSenP0l+x7xYBJPAFd1oBlMDcGCyqGSIb3DQEJEAIvMSgwJjAkMCIEIEx0XOy6HSxoFzcGqt3AK+I3fGGvnZxowi0KPEc6uVJ/MAoGCCqGSM49BAMCBEgwRgIhAN9HM/A8g8HfFEEPQ/06yCmJloGtyZKuY1QcUNcCeygyAiEA/lUKbaJW24+gRB3uK2BkJd6TPbbCZOageWBLUSYhq4s=",
+        "tsa_certificate_sha256": "4c745cecba1d2c68173706aaddc02be2377c61af9d9c68c22d0a3c473ab9527f"
+      },
+      "inclusion_path": [
+        "f12a9030ad049ec1993de3ff17c51aee70c2d330bf8881db71884df43190c131",
+        "41abec56768e8c99f0cf6ae57f6ae88b0872b4ab21bd2aab4f16a2224179fae0",
+        "a92d3aa1a70d7c03ed3176e8132be18593db80b83c4aafd6caaa554222cc7e5b"
+      ],
+      "latest": {
+        "checkpoint_id": "e39640df-4664-472f-a364-ca08c0923d67",
+        "sequence": 9,
+        "statement": {
+          "chain_count": 38,
+          "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+          "chains_root": "c1fdd47b660eeff333ef91da3f40fe9e248675180cb8c158b5aa39c793de81a3",
+          "checkpoint_id": "e39640df-4664-472f-a364-ca08c0923d67",
+          "created_at": "2026-11-30T04:51:56.068166Z",
+          "environment": "development",
+          "hash": "SHA-256",
+          "previous": {
+            "checkpoint_id": "30307ea6-4f21-4dfd-b9f8-b20dfcd77255",
+            "statement_sha256": "2014e7d28e5ff64cba3e61042c979c818fc432668c07ed956bca7a868a75bd6c"
+          },
+          "public_leaf_rule": "public Scan tree: RFC 9162 over the leaves in the order they were added; leaf = the RFC 8785 (JCS) UTF-8 bytes of {type, repository, github_repository_id, commit, run_id, statement_sha256, scanned_at}",
+          "public_tree_root": "9e04f597045ba2793e631ae7db7e337b365c05603c5ea1116a600aee0818c1e8",
+          "public_tree_size": 16,
+          "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+          "sequence": 9,
+          "type": "https://provancelabs.org/provenance/checkpoint/v2"
+        },
+        "statement_sha256": "3cee20d513c0c5128494156486162c4f5d73992efbaa5224680a31c419d75c35",
+        "signature": {
+          "value": "Ur5N8StoOhs1rGgLufQgOpGTBIriYsCTmfkPGZHP7LDhZnMYrjOjrkX1adWnSMNYXvM0jkILJm0/pHIeN8XKDg==",
+          "key_id": "4641901e9b73903a",
+          "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+          "algorithm": "Ed25519",
+          "signed_content": "RFC 8785 (JCS) canonical form of the checkpoint statement",
+          "canonicalization": "RFC 8785 (JCS)"
+        },
+        "tsa_status": "timestamped",
+        "tsa_nonce": 3115549227805928399,
+        "tsa_token": "MIIDLQYJKoZIhvcNAQcCoIIDHjCCAxoCAQMxDTALBglghkgBZQMEAgEwcQYLKoZIhvcNAQkQAQSgYgRgMF4CAQEGCSsGAQQBoDICAzAvMAsGCWCGSAFlAwQCAQQgPO4g1RPAxRKElBVkhhYsT11zmS77qlIkaAoxxBnXXDUCAgPqGA8yMDI2MTEzMDA0NTE1NloCCCs8p4QLnWvPoIIBYDCCAVwwggEBoAMCAQICFBVnw9eWf/R5MnxPALF07SEcIqF7MAoGCCqGSM49BAMCMCExHzAdBgNVBAMMFlByb3ZhbmNlIFRlc3QgVFNBIFJvb3QwIBcNMjYxMTI5MDQ1MTU1WhgPMjEyNjExMDYwNDUxNTVaMBwxGjAYBgNVBAMMEVByb3ZhbmNlIFRlc3QgVFNBMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEFljSsZ8K1d+mZS1bDr0Tf55OQrSGi7H4MCe12bdlZBh0179hcTzjal+6lB3pCZciCNqmblCfYNUTVuEG6pb9ZKMaMBgwFgYDVR0lAQH/BAwwCgYIKwYBBQUHAwgwCgYIKoZIzj0EAwIDSQAwRgIhANXF61/WZ3Z+2E3M29B1ljN34eMoAuxSkkZHjo6V344vAiEA32xic4yQoIMAjaGBR/4fQvC0S8ht5L8nq6pfh2t+i+gxggEtMIIBKQIBATA5MCExHzAdBgNVBAMMFlByb3ZhbmNlIFRlc3QgVFNBIFJvb3QCFBVnw9eWf/R5MnxPALF07SEcIqF7MAsGCWCGSAFlAwQCAaCBhjAaBgkqhkiG9w0BCQMxDQYLKoZIhvcNAQkQAQQwLwYJKoZIhvcNAQkEMSIEIFRUQE/J4lez13eWLxzAZMmhE4ZZqHe9pkhHY7CjJ+mZMDcGCyqGSIb3DQEJEAIvMSgwJjAkMCIEIEx0XOy6HSxoFzcGqt3AK+I3fGGvnZxowi0KPEc6uVJ/MAoGCCqGSM49BAMCBEcwRQIhAO9G1Et+f0dfNy0PHAMIXKnBa2AQ4i4YnoHCGE/MCUBFAiBUDHr2B6TRvzbO59toQzKjRps6PfFGLrbCaBoz+Nb4SA==",
+        "tsa_certificate_sha256": "4c745cecba1d2c68173706aaddc02be2377c61af9d9c68c22d0a3c473ab9527f",
+        "consistency_path": [
+          "182b83b3d0ef0f5a6eee69bf61c476a5524685a90a08f042feec460f8993ee03",
+          "e8945ecc12f5d1b62c05b44734316be855f4e6df91c9512fafef8382e7d6b5c4",
+          "312a9030ad049ec1993de3ff17c51aee70c2d330bf8881db71884df43190c131",
+          "41abec56768e8c99f0cf6ae57f6ae88b0872b4ab21bd2aab4f16a2224179fae0",
+          "a92d3aa1a70d7c03ed3176e8132be18593db80b83c4aafd6caaa554222cc7e5b"
+        ]
+      }
+    }
+  }
+}

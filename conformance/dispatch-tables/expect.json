@@ -1,0 +1,10 @@
+{
+  "kind": "seal",
+  "files": [
+    "provance_export_openai_chat.jsonl",
+    "provance_export_parquet.parquet",
+    "provance_export_xlsx.xlsx"
+  ],
+  "valid": true,
+  "failed_layers": []
+}

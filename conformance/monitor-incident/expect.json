@@ -1,0 +1,15 @@
+{
+  "kind": "monitor_record_proof",
+  "vectors": {
+    "incident.json": {
+      "valid": true,
+      "failed_layers": []
+    },
+    "incident-changed-triage.json": {
+      "valid": false,
+      "failed_layers": [
+        "record"
+      ]
+    }
+  }
+}

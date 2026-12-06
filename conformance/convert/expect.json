@@ -1,0 +1,8 @@
+{
+  "kind": "seal",
+  "files": [
+    "output.jsonl"
+  ],
+  "valid": true,
+  "failed_layers": []
+}

@@ -1,0 +1,7 @@
+{
+  "valid": false,
+  "failed_layers": [
+    "evidence_pack",
+    "seal"
+  ]
+}

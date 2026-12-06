@@ -1,0 +1,62 @@
+{
+  "record_type": "rule_set",
+  "record": {
+    "format_version": 2,
+    "record_id": "a484c4a7-4ac9-4a98-b7b5-79625b6c138b",
+    "chain_id": "engine:3d19910b-f933-469f-a735-5bfaf906f5eb",
+    "tenant_id": "557c7ca2-0f03-4be2-b3b9-6ce0dc688fdc",
+    "prev_hash": "752f42fc12b3a9f44e9fa8da7fc618d539a1a891fc3a60db49da9825172f5865",
+    "record_type": "rule_set",
+    "recorded_at": "2026-11-26T08:12:03.182974Z",
+    "subject": {
+      "id": "0e06e906-371d-49ec-b1e4-d9f3a84b6c4a",
+      "kind": "engine_rule_set",
+      "sha256": "0f742bc0350523995280c0d56c54c32fd489b230a81bbf061434cd2dc7dc6a98",
+      "version": 3
+    },
+    "activity": {
+      "kind": "rule_set",
+      "tool": {
+        "git_sha": null,
+        "service": "provance-api",
+        "version": "2.0.0a0"
+      },
+      "context": {
+        "state": "confirmed"
+      },
+      "batch_id": null,
+      "ended_at": null,
+      "started_at": null
+    },
+    "inputs": [
+      {
+        "id": "c844c701-f26e-4e55-b9ff-8ff33f36eb31",
+        "kind": "engine_rule_set",
+        "sha256": "0f742bc0350523995280c0d56c54c32fd489b230a81bbf061434cd2dc7dc6a98",
+        "version": 2
+      },
+      {
+        "id": "56998dbf-44d2-431f-a217-9450d5ea8e21",
+        "kind": "rule_pack_version",
+        "sha256": "53d98c11b4195d40ed9297d9edf50d8db7a152e917facbf375057b1ffae13c2a",
+        "version": 1
+      }
+    ],
+    "model_call": null,
+    "policies": [],
+    "actor": {
+      "id": "apikey:f6e8f6e6-0296-4a3e-bd98-850f435935fd",
+      "type": "api_key",
+      "on_behalf_of": "54e3aa51-d330-4394-b964-21f0fa7b5c47"
+    },
+    "outcome": {
+      "packs": 1,
+      "confirms": "c844c701-f26e-4e55-b9ff-8ff33f36eb31",
+      "rule_count": 4,
+      "added_rules": 0,
+      "removed_rules": 1,
+      "custom_clauses": 0
+    }
+  },
+  "record_hash": "441ba24a2917b155b8527521ccf5f26a1af3ae17dc889eccdc4919551f7d141d"
+}

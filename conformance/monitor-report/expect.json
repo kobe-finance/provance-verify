@@ -1,0 +1,16 @@
+{
+  "kind": "monitor_record_proof",
+  "vectors": {
+    "report.json": {
+      "valid": true,
+      "failed_layers": []
+    },
+    "report-changed-count.json": {
+      "valid": false,
+      "failed_layers": [
+        "record",
+        "report"
+      ]
+    }
+  }
+}

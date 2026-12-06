@@ -1,0 +1,67 @@
+{
+  "statement": {
+    "created_at": "2026-12-04T20:45:35.650336Z",
+    "environment": "development",
+    "file_sha256": "fc3174267d8f962b99d0edeec038eed14d6ec2a94511894f911f428cb883472a",
+    "imported_by": "test-operator",
+    "oscal_uuid": "abb792cc-d915-4194-856e-deae40347c39",
+    "oscal_version": "1.1.2",
+    "release_id": "63a9f71d-ea96-4590-b8f8-7770aa7caa07",
+    "rule_count": 3,
+    "rules_sha256": "c2b94ccba9fd77573c13bcc80cb33a7280eb32769dfd0a20f58145360cdd86c8",
+    "source": {
+      "catalogue_id": "au-asd-ism",
+      "catalogue_version": "2026-11-30.1",
+      "key": "ism",
+      "licence_class": "HOST_FULL",
+      "name": "Information Security Manual",
+      "publisher": "Australian Signals Directorate (ASD)",
+      "source_id": "dfb4f629-06b9-4ecb-b8f7-3edddedd3693",
+      "url": "https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/ism"
+    },
+    "title": "Test catalog BD6E96C4",
+    "type": "https://provancelabs.org/rules/release/v1",
+    "version": "test-BD6E96C4"
+  },
+  "signature": {
+    "value": "jH6BiJ62lmHLgL8BtoZLpH+bcf7LDCNNPK+ucPR7xiiVFOczoTZzcwxN/4fKpQ4b4LhFIGdWT68kPB7Q7FMcBQ==",
+    "key_id": "e3ed69cdf449ecc2",
+    "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+    "algorithm": "Ed25519",
+    "signed_content": "RFC 8785 (JCS) canonical form of the rule release statement",
+    "canonicalization": "RFC 8785 (JCS)"
+  },
+  "statement_sha256": "b88a7a3798258a9e24b9def822e20489e2424d8dd1e4c903c836baea91d615e5",
+  "rules": [
+    {
+      "rule_ref": "ism:TBD6E96C4-0",
+      "control_id": "tbd6e96c4-0",
+      "position": 0,
+      "title": "Test control 0 (BD6E96C4)",
+      "text_sha256": "b0a5262a0adfca16ec98ac55cf56211fce4f6f50512b31d9ace7f5be06c60d6c",
+      "parent_ref": null,
+      "group_path": [],
+      "applicability": {}
+    },
+    {
+      "rule_ref": "ism:TBD6E96C4-1",
+      "control_id": "tbd6e96c4-1",
+      "position": 1,
+      "title": "Test control 1 (BD6E96C4)",
+      "text_sha256": "fad96d327ad52657648dfca96ab8282a0976a2ba3650f787fede6d125d2115a9",
+      "parent_ref": null,
+      "group_path": [],
+      "applicability": {}
+    },
+    {
+      "rule_ref": "ism:TBD6E96C4-2",
+      "control_id": "tbd6e96c4-2",
+      "position": 2,
+      "title": "Test control 2 (BD6E96C4)",
+      "text_sha256": "78a8839a30ebeb757454b58b4b8757fc7c9c7db25ec9e539ebe01901c94041b6",
+      "parent_ref": null,
+      "group_path": [],
+      "applicability": {}
+    }
+  ]
+}

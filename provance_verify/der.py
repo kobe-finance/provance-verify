@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: Apache-2.0
 """A minimal DER reader: just enough ASN.1 to check an RFC 3161 token.
 
-It parses definite-length DER (no BER) into nodes that keep their exact
-bytes, so a signature can be checked over the bytes that were signed.
+It parses definite-length encodings (no indefinite lengths) into nodes that
+keep their exact bytes, and writes the DER of a TLV and of a SET OF
+(:func:`encode`, :func:`set_of`), so a token's signed attributes can be
+checked in their DER form (RFC 5652 §5.4) whatever form they were sent in.
 """
 
 from __future__ import annotations
@@ -87,6 +89,23 @@ def parse_all(data: bytes) -> list[Node]:
     return nodes
 
 
+def encode(tag: int, content: bytes) -> bytes:
+    """The DER of one TLV: the tag, the shortest definite length, the content."""
+    n = len(content)
+    if n < 0x80:
+        return bytes([tag, n]) + content
+    length = n.to_bytes((n.bit_length() + 7) // 8, "big")
+    return bytes([tag, 0x80 | len(length)]) + length + content
+
+
+def set_of(encodings: list[bytes]) -> bytes:
+    """The DER of a SET OF these encoded components: sorted as octet strings, the shorter padded
+    with trailing zero octets (X.690 §11.6)."""
+    width = max((len(e) for e in encodings), default=0)
+    ordered = sorted(encodings, key=lambda e: e.ljust(width, b"\x00"))
+    return encode(SET, b"".join(ordered))
+
+
 def expect(node: Node, tag: int, what: str) -> Node:
     if node.tag != tag:
         raise DERError(f"{what}: expected tag 0x{tag:02x}, found 0x{node.tag:02x}")
@@ -99,9 +118,13 @@ def oid(node: Node) -> str:
     data = node.content
     if not data:
         raise DERError("empty object identifier")
+    if data[-1] & 0x80:
+        raise DERError("object identifier ends inside a subidentifier")
     parts: list[int] = []
     value = 0
-    for byte in data:
+    for i, byte in enumerate(data):
+        if byte == 0x80 and (i == 0 or not data[i - 1] & 0x80):
+            raise DERError("object identifier subidentifier with a leading 0x80 octet")
         value = (value << 7) | (byte & 0x7F)
         if not byte & 0x80:
             parts.append(value)
@@ -122,12 +145,19 @@ def octets(node: Node) -> bytes:
 
 def generalized_time(node: Node) -> datetime:
     """A GeneralizedTime (YYYYMMDDHHMMSS[.fraction]Z) as an aware UTC datetime."""
-    text = expect(node, GENERALIZED_TIME, "generalized time").content.decode("ascii")
+    try:
+        text = expect(node, GENERALIZED_TIME, "generalized time").content.decode("ascii")
+    except UnicodeDecodeError as exc:
+        raise DERError("GeneralizedTime is not ASCII") from exc
     if not text.endswith("Z"):
         raise DERError("GeneralizedTime must be UTC (Z)")
-    body = text[:-1]
-    whole, _, fraction = body.partition(".")
-    moment = datetime.strptime(whole, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+    whole, _, fraction = text[:-1].partition(".")
+    if not whole.isdigit() or (fraction and not fraction.isdigit()):
+        raise DERError(f"GeneralizedTime {text!r} is not YYYYMMDDHHMMSS[.fraction]Z")
+    try:
+        moment = datetime.strptime(whole, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+    except ValueError as exc:  # a malformed time is a malformed token, never a crash (SDK-014)
+        raise DERError(f"GeneralizedTime {text!r} is not a valid time") from exc
     if fraction:
         moment = moment.replace(microsecond=int((fraction + "000000")[:6]))
     return moment

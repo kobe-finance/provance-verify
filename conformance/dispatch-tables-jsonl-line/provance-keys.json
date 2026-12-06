@@ -1,0 +1,17 @@
+{
+  "algorithm": "Ed25519",
+  "key_id": "5326711b0dfc85aa",
+  "public_key": "HwL2ngRw8AuY513yNf8yHfyvHX08m/yt1tSMseg+3r0=",
+  "signer": "development environment (not Provance production)",
+  "environment": "development",
+  "key_id_scheme": "first 16 hex characters of SHA-256 over the raw 32-byte Ed25519 public key",
+  "keys": [
+    {
+      "key_id": "5326711b0dfc85aa",
+      "algorithm": "Ed25519",
+      "public_key": "HwL2ngRw8AuY513yNf8yHfyvHX08m/yt1tSMseg+3r0=",
+      "status": "current",
+      "retired_at": null
+    }
+  ]
+}

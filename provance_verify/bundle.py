@@ -14,18 +14,38 @@ authority's certificate (``--tsa-cert``) and, optionally, the export archive
                  signed; every record sits at its position; every record links
                  to the one before it;
 4. checkpoints   each checkpoint's signature, and each chain entry's inclusion
-                 in the checkpoint's root;
+                 in the checkpoint's root; each restore note the bundle carries
+                 (a restore_note record, after a database restore) is signed by
+                 a key in your key set and is the statement its record names;
 5. timestamp     each checkpoint's RFC 3161 token over the statement's SHA-256;
 6. consistency   earlier checkpoints' chain trees are prefixes of the anchor's;
-7. seal          the seal's signature, its root from its leaves, and its record
-                 on the chain;
+7. seal          the seal's signature, its leaf kind (one its scope seals), its
+                 root from its leaves, and its record on the chain;
 8. lines         every exported line names a record in the bundle, or carries a
                  label; with --export, every line's bytes and the archive itself;
 9. trace         every input that is a record or a stored version resolves, with
                  the hash it was cited with;
-10. attestations every DSSE envelope's signature, and its Statement agrees with
-                 the record it describes;
-11. assurance    the signed assurance summary is bound to this seal and archive.
+10. attestations every DSSE envelope's signature (a retired key against the
+                 manifest's created_at: the envelopes are signed when the
+                 bundle is made, with the manifest; spec 5.4), and its
+                 Statement agrees with the record it describes (a record's
+                 Statement may also be written as SLSA Provenance v1 of a
+                 Provance build type, provance_verify.slsa);
+11. assurance    the signed assurance summary is bound to this seal and archive;
+12. rules        the Engine's rule records (rule_set, rule_score, gap_decision,
+                 matrix_approval) agree with each other, carried decisions
+                 copy a bundled original, and each matrix approval's
+                 signature and signed decisions check out
+                 (provance_verify.rules);
+13. evidence_pack format-1 records carried as legacy lines recompute and sit at
+                 their place on their chain; for a bundle of scope
+                 evidence_pack, the pack, its statements, its citations, its
+                 seal, its statuses and its documents agree, and so do its
+                 in-toto Statement and OSCAL documents when it carries them
+                 (provance_verify.evidence_pack, provance_verify.pack_forms);
+14. register     for a bundle of scope register_snapshot, the AI register
+                 snapshot, each entry's ai_system record and tier decision
+                 records, and its seal agree (provance_verify.register).
 """
 
 from __future__ import annotations
@@ -42,7 +62,7 @@ from typing import Any
 from cryptography import x509
 
 from provance_verify import keys as keyset
-from provance_verify import legacy, merkle, tsa
+from provance_verify import evidence_pack, legacy, merkle, register, rules, slsa, tables, tsa
 from provance_verify.jcs import JCSError, canonicalize
 
 FORMAT = "provance-evidence-bundle"
@@ -54,12 +74,33 @@ OUTPUT_PREDICATE = "https://provancelabs.org/attestations/output/v1"
 GENERATION_PREDICATES = frozenset({GENERATION_PREDICATE, legacy.GENERATION_PREDICATE})
 OUTPUT_PREDICATES = frozenset({OUTPUT_PREDICATE, legacy.OUTPUT_PREDICATE})
 STATEMENT_TYPE = "https://in-toto.io/Statement/v1"
+# What a seal's leaves are (spec 7.5): a batch's, an evidence pack's or a register snapshot's record hashes; an output's lines and table
+# rows (line_or_row; jsonl_line on output seals stored before SDK-020, provance_verify.legacy).
+RECORD_LEAF_KIND = "record_hash"
+OUTPUT_LEAF_KIND = "line_or_row"
+OUTPUT_LEAF_KINDS = frozenset({OUTPUT_LEAF_KIND, legacy.OUTPUT_LEAF_KIND})
+OUTPUT_SCOPES = frozenset({"export", "convert", "dispatch"})
+LEAF_KINDS = {"batch": frozenset({RECORD_LEAF_KIND}), "evidence_pack": frozenset({RECORD_LEAF_KIND}),
+              "register_snapshot": frozenset({RECORD_LEAF_KIND}),
+              **{scope: OUTPUT_LEAF_KINDS for scope in OUTPUT_SCOPES}}
+
+
+def leaf_kind_problem(seal: Mapping[str, Any]) -> str | None:
+    """Why a seal's leaf kind cannot be right (it differs from the signed one, or its scope never seals such
+    leaves), or None."""
+    statement = seal.get("statement") or {}
+    kind, scope = statement.get("leaf_kind"), statement.get("scope")
+    if seal.get("leaf_kind") != kind:
+        return "the seal's leaf kind is not the one its statement signed"
+    if kind not in LEAF_KINDS.get(scope, frozenset()):
+        return f"a {scope} seal's leaves cannot be {kind}"
+    return None
 DSSE_PAYLOAD_TYPE = "application/vnd.in-toto+json"
 _ENTRY_FIELDS = ("tenant_id", "chain_id", "head_seq", "head_hash", "tree_size", "tree_root")
 _VERSION_KINDS = ("conversation_version", "gold_standard_version")
 
 LAYERS = ("manifest", "records", "chains", "checkpoints", "timestamp", "consistency", "seal", "lines",
-          "trace", "attestations", "assurance")
+          "trace", "attestations", "assurance", "rules", "evidence_pack", "register")
 
 
 @dataclass
@@ -195,6 +236,29 @@ def verify_bundle(
                     position > 0 and leaves[position - 1].hex() != record.get("prev_hash")):
                 report.fail("chains", f"record {rid} does not link to the record before it")
 
+    # Format-1 records carried as legacy lines (an evidence pack's Engine artefact versions).
+    legacy_lines = evidence_pack.read_legacy(files, manifest, leaves_of,
+                                             lambda message: report.fail("evidence_pack", message))
+
+    # 4. Restore notes (PROV-042): a signed note explains checkpoints issued before a restore that are gone.
+    notes = 0
+    for rid, rec in records.items():
+        body = rec.get("record") or {}
+        if body.get("record_type") != "restore_note":
+            continue
+        notes += 1
+        outcome = body.get("outcome") or {}
+        note = outcome.get("statement")
+        if not isinstance(note, Mapping) or _jcs_hash(note) != (body.get("subject") or {}).get("sha256"):
+            report.fail("checkpoints", f"restore note record {rid}: its statement is not the one the record names")
+            continue
+        check = keyset.verify_block(note, outcome.get("signature"), trusted_keys, signed_at=note.get("created_at"))
+        if not check.valid:
+            report.fail("checkpoints", f"restore note record {rid}: its signature does not verify ({check.reason})")
+    if notes:
+        report.summary.append(f"{notes} restore note record(s) after a database restore: each signed statement "
+                              "verifies and explains the checkpoints issued before the restore.")
+
     # 4. checkpoints and 5. timestamp
     checkpoint_ids = [anchor_id, *((manifest.get("checkpoints") or {}).get("earlier") or [])]
     checkpoints: dict[str, Any] = {}
@@ -208,35 +272,10 @@ def verify_bundle(
         check = keyset.verify_block(statement, cp.get("signature"), trusted_keys, signed_at=statement.get("created_at"))
         if not check.valid or statement.get("checkpoint_id") != cid:
             report.fail("checkpoints", f"checkpoint {cid}: signature {check.reason}")
-        try:
-            chains_root = bytes.fromhex(statement.get("chains_root") or "")
-        except ValueError:
-            chains_root = b""
         for entry in cp.get("chains") or []:
-            leaf = merkle.leaf_hash(canonicalize({k: entry.get(k) for k in _ENTRY_FIELDS}))
-            path = [bytes.fromhex(p) for p in entry.get("path") or []]
-            if entry.get("tenant_id") != tenant_id or not merkle.verify_inclusion(
-                    leaf, int(entry.get("leaf_index", -1)), int(statement.get("chain_count") or 0), path, chains_root):
+            if entry.get("tenant_id") != tenant_id or not entry_in_root(entry, statement):
                 report.fail("checkpoints", f"checkpoint {cid}: {entry.get('chain_id')} is not in its signed root")
-        stamp = cp.get("tsa") or {}
-        digest = hashlib.sha256(canonicalize(statement)).digest()
-        if stamp.get("status") != "timestamped" or not stamp.get("token"):
-            message = f"checkpoint {cid} is signed but not timestamped ({stamp.get('status')}" + (
-                f": {stamp.get('error')})" if stamp.get("error") else ")")
-            (report.fail("timestamp", message) if require_timestamp else report.warnings.append(message))
-            continue
-        if not tsa_roots:
-            message = f"checkpoint {cid}'s timestamp was not checked: give the TSA certificate with --tsa-cert"
-            (report.fail("timestamp", message) if require_timestamp else report.warnings.append(message))
-            continue
-        try:
-            token = tsa.verify_token(base64.b64decode(stamp["token"]), digest=digest, nonce=stamp.get("nonce"),
-                                     trusted=tsa_roots)
-        except tsa.TokenError as exc:
-            report.fail("timestamp", f"checkpoint {cid}: {exc.reason}: {exc}")
-            continue
-        cp["_verified_time"] = token.gen_time.isoformat()
-        cp["_tsa_subject"] = token.tsa_subject
+        check_timestamp(f"checkpoint {cid}", cp, tsa_roots, require_timestamp, report)
 
     # 6. consistency
     for proof in (load("consistency.json") or {}).get("proofs") or []:
@@ -272,12 +311,26 @@ def verify_bundle(
     if seal_record is None or seal_record["record"]["subject"].get("sha256") != seal.get("merkle_root") \
             or seal_record["record"]["outcome"].get("statement_sha256") != _jcs_hash(statement):
         report.fail("seal", "the seal is not recorded on the chain")
+    problem = leaf_kind_problem(seal)
+    if problem:
+        report.fail("seal", problem)
     lines: list[dict[str, Any]] = []
-    if seal.get("leaf_kind") == "record_hash":
-        leaf_hashes = [merkle.leaf_hash(bytes.fromhex(leaf["record_hash"])) for leaf in seal.get("leaves") or []]
+    # The leaves are read by what the scope seals (a relabelled seal has already failed above).
+    if statement.get("scope") not in OUTPUT_SCOPES:
+        leaf_hashes = []
         for leaf in seal.get("leaves") or []:
-            if (records.get(leaf.get("record_id")) or {}).get("record_hash") != leaf.get("record_hash"):
-                report.fail("seal", f"sealed record {leaf.get('record_id')} is not in the bundle with that hash")
+            try:
+                leaf_hashes.append(merkle.leaf_hash(bytes.fromhex(leaf["record_hash"])))
+            except (KeyError, TypeError, ValueError):
+                report.fail("seal", f"a sealed leaf has no record hash: {leaf}")
+            if leaf.get("record_id") is None and leaf.get("chain_id") is not None:  # a format-1 record
+                held = legacy_lines.get((str(leaf.get("chain_id")), int(leaf.get("seq") or -1))) or {}
+                name = f"{leaf.get('chain_id')}@{leaf.get('seq')}"
+            else:
+                held = records.get(leaf.get("record_id")) or {}
+                name = str(leaf.get("record_id"))
+            if leaf.get("record_hash") is not None and held.get("record_hash") != leaf.get("record_hash"):
+                report.fail("seal", f"sealed record {name} is not in the bundle with that hash")
     else:
         lines = (load("lines.json") or {}).get("lines") or []
         leaf_hashes = [bytes.fromhex(line["leaf_hash"]) for line in lines]
@@ -309,7 +362,9 @@ def verify_bundle(
         else:
             _check_archive(export_archive, export, lines, records, report)
 
-    # 9. trace
+    # 9. trace: every stored-version input has its version record here or is listed in unrecorded_inputs;
+    # one with version null names no version, so it must be listed with version null (SDK-015, the
+    # producer's rule).
     unrecorded = {(u.get("kind"), str(u.get("id")), u.get("version")) for u in manifest.get("unrecorded_inputs") or []}
     versions = {(r["record"]["subject"].get("kind"), str(r["record"]["subject"].get("id")),
                  r["record"]["subject"].get("version")): r
@@ -331,7 +386,8 @@ def verify_bundle(
                     report.fail("trace", f"record {rid} cites {kind} {ref.get('id')} with another hash")
 
     # 10. attestations
-    _check_attestations(files.get("attestations.dsse.jsonl", b""), records, seal, export, trusted_keys, report)
+    _check_attestations(files.get("attestations.dsse.jsonl", b""), records, seal, export, trusted_keys, report,
+                        signed_at=manifest.get("created_at"))
 
     # 11. assurance (exports)
     if export is not None:
@@ -343,31 +399,91 @@ def verify_bundle(
                 or a_statement.get("archive_sha256") != export.get("archive_sha256"):
             report.fail("assurance", "the assurance summary is not signed for this seal and archive")
 
-    _summarise(report, manifest, records, lines, labelled, checkpoints, anchor_id, export_archive is not None)
+    # 12. rules
+    approvals = rules.check_rule_records(records, trusted_keys, lambda message: report.fail("rules", message))
+
+    # 13. evidence_pack
+    pack_summary = evidence_pack.check(files, manifest, records, legacy_lines, seal,
+                                       lambda message: report.fail("evidence_pack", message), trusted_keys=trusted_keys)
+
+    # 14. register
+    register_summary = register.check(files, manifest, records, seal, lambda message: report.fail("register", message))
+
+    # The summary states what was proved, so a failed check gets none (SDK-011).
+    if report.valid:
+        _summarise(report, manifest, records, lines, labelled, checkpoints, anchor_id, export_archive is not None)
+        if approvals:
+            report.summary.append(f"{approvals} compliance matrix approval(s) are signed by a key in your key set "
+                                  "and name the gap decisions recorded before them.")
+        report.summary.extend(pack_summary)
+        report.summary.extend(register_summary)
     return report
 
 
-def _parquet_rows(data: bytes, name: str, report: Report) -> list[bytes] | None:
-    """Each row of a Parquet file as RFC 8785 JSON, or None (with a warning) when pyarrow is not installed.
+def entry_in_root(entry: Mapping[str, Any], statement: Mapping[str, Any]) -> bool:
+    """A checkpoint's chain entry is in the root its statement signed: the RFC 9162 inclusion of the
+    entry's RFC 8785 bytes at ``leaf_index`` among ``chain_count`` entries, by its ``path``."""
+    try:
+        chains_root = bytes.fromhex(statement.get("chains_root") or "")
+        path = [bytes.fromhex(p) for p in entry.get("path") or []]
+    except (TypeError, ValueError):
+        return False
+    leaf = merkle.leaf_hash(canonicalize({k: entry.get(k) for k in _ENTRY_FIELDS}))
+    return merkle.verify_inclusion(leaf, int(entry.get("leaf_index", -1)), int(statement.get("chain_count") or 0),
+                                   path, chains_root)
 
-    Reading Parquet needs pyarrow: ``pip install 'provance-verify[parquet]'``.
-    Without it the rows' bytes in the archive are not compared (the seal and
-    every row's record are still checked from lines.json), and the report
-    says so.
+
+def check_timestamp(label: str, cp: dict[str, Any], tsa_roots: Sequence[x509.Certificate], require_timestamp: bool,
+                    report: Report) -> None:
+    """Layer ``timestamp`` for one checkpoint: its RFC 3161 token over the SHA-256 of its statement's
+    RFC 8785 form, from a TSA you trust. A missing timestamp (or no --tsa-cert) is a warning unless
+    ``require_timestamp``. A verified token's time and TSA are kept on ``cp`` for the summary."""
+    statement = cp.get("statement") or {}
+    stamp = cp.get("tsa") or {}
+    digest = hashlib.sha256(canonicalize(statement)).digest()
+    if stamp.get("status") != "timestamped" or not stamp.get("token"):
+        message = f"{label} is signed but not timestamped ({stamp.get('status')}" + (
+            f": {stamp.get('error')})" if stamp.get("error") else ")")
+        (report.fail("timestamp", message) if require_timestamp else report.warnings.append(message))
+        return
+    if not tsa_roots:
+        message = f"{label}'s timestamp was not checked: give the TSA certificate with --tsa-cert"
+        (report.fail("timestamp", message) if require_timestamp else report.warnings.append(message))
+        return
+    try:
+        token = tsa.verify_token(base64.b64decode(stamp["token"]), digest=digest, nonce=stamp.get("nonce"),
+                                 trusted=tsa_roots)
+    except tsa.TokenError as exc:
+        report.fail("timestamp", f"{label}: {exc.reason}: {exc}")
+        return
+    cp["_verified_time"] = token.gen_time.isoformat()
+    cp["_tsa_subject"] = token.tsa_subject
+
+
+def _table_rows(data: bytes, name: str, declared: str | None, report: Report) -> list[bytes] | None:
+    """A binary table's rows as their leaves, read by the format its name gives (provance_verify.tables).
+
+    A declared format must be that format. None (with a warning) when the
+    format's reader is not installed: the rows' bytes in the archive are then
+    not compared (the seal and every row's record are still checked from
+    lines.json), and the report says so.
     """
-    try:
-        import pyarrow.parquet as pq
-    except ImportError:
-        report.warnings.append(
-            f"{name}: Parquet rows were not read from the archive; install provance-verify[parquet] to check them"
-        )
-        return None
-    try:
-        table = pq.read_table(io.BytesIO(data))
-    except Exception as e:  # pyarrow raises several types for a file that is not Parquet
-        report.fail("lines", f"{name} in the archive is not a readable Parquet file ({type(e).__name__})")
+    fmt = tables.format_of(name)
+    if fmt is None:
+        report.fail("lines", f"{name} has rows but is not a binary table file (.parquet or .xlsx)")
         return []
-    return [canonicalize(row) for row in table.to_pylist()]
+    if declared is not None and declared != fmt:
+        report.fail("lines", f"{name} is declared as {declared}, but its name makes it {fmt}")
+        return []
+    try:
+        return tables.row_leaves(fmt, data)
+    except tables.ReaderMissing as e:
+        report.warnings.append(f"{name}: {tables.NAMES[fmt]} rows were not read from the archive; "
+                               f"install provance-verify[{e.extra}] to check them")
+        return None
+    except tables.TableError as e:
+        report.fail("lines", f"{name} in the archive is {e}")
+        return []
 
 
 def _check_archive(archive: bytes, export: Mapping[str, Any], lines: Sequence[Mapping[str, Any]],
@@ -383,19 +499,23 @@ def _check_archive(archive: bytes, export: Mapping[str, Any], lines: Sequence[Ma
     for name, data in members.items():
         split = data.split(b"\n")
         by_file[name] = split[:-1] if split and split[-1] == b"" else split
-    tables: dict[str, list[bytes] | None] = {}
+    read: dict[str, list[bytes] | None] = {}
+    declared = {str(f.get("path")): f.get("format") for f in export.get("files") or []}
     for line in lines:
-        if "row" in line:  # a Parquet row: its leaf is the row's RFC 8785 JSON, read back from the file
+        if "row" in line:  # a table row (Parquet, Excel): its leaf is the row's RFC 8785 JSON, read back
             name = str(line.get("file"))
-            if name not in tables:
-                tables[name] = _parquet_rows(members.get(name, b""), name, report)
-            table = tables[name]
+            if name not in read:
+                read[name] = _table_rows(members.get(name, b""), name, declared.get(name), report)
+            table = read[name]
             if table is None:
                 continue  # reported once: rows could not be read here
             number = int(line.get("row") or 0)
             raw = table[number - 1] if 0 < number <= len(table) else None
             if raw is None or merkle.leaf_hash(raw).hex() != line.get("leaf_hash") or _sha256(raw) != line.get("sha256"):
                 report.fail("lines", f"{name} row {number} in the archive is not the sealed row")
+            continue
+        if tables.format_of(str(line.get("file"))) is not None:
+            report.fail("lines", f"{line.get('file')} is a binary table: its leaves are rows, not lines")
             continue
         rows = by_file.get(line.get("file")) or []
         number = int(line.get("line") or 0)
@@ -423,7 +543,9 @@ def _digest_of(ref: Mapping[str, Any]) -> dict[str, str]:
 
 def _check_attestations(raw: bytes, records: Mapping[str, Mapping[str, Any]], seal: Mapping[str, Any],
                         export: Mapping[str, Any] | None, trusted_keys: Mapping[str, keyset.TrustedKey],
-                        report: Report) -> None:
+                        report: Report, *, signed_at: str | None) -> None:
+    """Layer 10. ``signed_at``: the time a retired key is checked against (the manifest's ``created_at``: the
+    producer signs every envelope while it makes the bundle, just before it signs the manifest; spec 5.4)."""
     described: set[str] = set()
     outputs = 0
     for number, line in enumerate(raw.decode().splitlines(), 1):
@@ -437,10 +559,15 @@ def _check_attestations(raw: bytes, records: Mapping[str, Mapping[str, Any]], se
             report.fail("attestations", f"attestation {number} cannot be read")
             continue
         check = keyset.verify_bytes(str(signature.get("keyid")), sig, _pae(envelope.get("payloadType", ""), payload),
-                                    trusted_keys)
+                                    trusted_keys, signed_at=signed_at)
         if not check.valid or envelope.get("payloadType") != DSSE_PAYLOAD_TYPE or statement.get("_type") != STATEMENT_TYPE:
             report.fail("attestations", f"attestation {number}: signature {check.reason}")
             continue
+        if slsa.is_provance_slsa(statement):  # the same attestation written as SLSA Provenance v1 (SPEC-006)
+            statement = slsa.from_slsa(statement)
+            if statement is None:
+                report.fail("attestations", f"attestation {number}: its SLSA build type does not name its record's type")
+                continue
         predicate = statement.get("predicate") or {}
         if statement.get("predicateType") in GENERATION_PREDICATES:
             about = predicate.get("record") or {}

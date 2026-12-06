@@ -1,0 +1,41 @@
+{
+  "kind": "slsa_mapping",
+  "vectors": {
+    "conformance-slsa-evidence_pack.json": {
+      "valid": true
+    },
+    "conformance-slsa-gap_decision.json": {
+      "valid": true
+    },
+    "conformance-slsa-gate_certificate.json": {
+      "valid": true
+    },
+    "conformance-slsa-human_decision.json": {
+      "valid": true
+    },
+    "conformance-slsa-matrix_approval.json": {
+      "valid": true
+    },
+    "conformance-slsa-rule_score.json": {
+      "valid": true
+    },
+    "conformance-slsa-rule_set.json": {
+      "valid": true
+    },
+    "conformance-slsa-scan_attestation.json": {
+      "valid": true
+    },
+    "conformance-slsa-seal.json": {
+      "valid": true
+    },
+    "conformance-slsa-thread_message.json": {
+      "valid": true
+    },
+    "conformance-slsa-upload.json": {
+      "valid": true
+    },
+    "conformance-slsa-wrong-build-type.json": {
+      "valid": false
+    }
+  }
+}

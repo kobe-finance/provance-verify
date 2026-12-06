@@ -1,0 +1,82 @@
+{
+  "record_type": "rule_score",
+  "record": {
+    "format_version": 2,
+    "record_id": "584b22a4-8541-4a03-9c1e-7ffc032df1af",
+    "chain_id": "engine:3d19910b-f933-469f-a735-5bfaf906f5eb",
+    "tenant_id": "557c7ca2-0f03-4be2-b3b9-6ce0dc688fdc",
+    "prev_hash": "90b04bd311f80a0191539fa6c7998ff87cb155ed15aeb60e9f1793d97dad9f00",
+    "record_type": "rule_score",
+    "recorded_at": "2026-11-26T08:12:03.200339Z",
+    "subject": {
+      "id": "263eb37c-c229-4e8a-8e6f-a5614fe2ac17",
+      "kind": "engine_rule_score",
+      "sha256": "5e94f0ab492d84108e74f79eefe9763df8c9558085ad1ee83830cca5f1ed53ff",
+      "version": null
+    },
+    "activity": {
+      "kind": "rule_score",
+      "tool": {
+        "git_sha": null,
+        "service": "provance-api",
+        "version": "2.0.0a0"
+      },
+      "context": {
+        "scorer_version": "1.0.0"
+      },
+      "batch_id": null,
+      "ended_at": null,
+      "started_at": null
+    },
+    "inputs": [
+      {
+        "id": "0e06e906-371d-49ec-b1e4-d9f3a84b6c4a",
+        "kind": "engine_rule_set",
+        "sha256": "0f742bc0350523995280c0d56c54c32fd489b230a81bbf061434cd2dc7dc6a98",
+        "version": 3
+      },
+      {
+        "id": "8ae26a69-cda1-4da0-b364-32a8cce6dc62",
+        "kind": "engine_artifact",
+        "sha256": "affcc7ea99ca5f2a1e2e0db91a3ccc70c9f426b4b6dfcd16290f117b7b272fc2",
+        "version": 1
+      },
+      {
+        "id": "b40d691b-74d3-4a7f-bdfc-e9aeebd52bcd",
+        "kind": "engine_artifact",
+        "sha256": "2e16d4bacd40340c0a9d44e4b390c933afd6aa6a35a11504667e567f1f47cf63",
+        "version": 1
+      },
+      {
+        "id": "cf91981d-2ef1-4f3a-98c4-fcfb2a23d6e9",
+        "kind": "engine_artifact",
+        "sha256": "75d1057289726b4c7e0df4b3f165b053f4229bca4c9b022457694888bf127bb8",
+        "version": 1
+      }
+    ],
+    "model_call": null,
+    "policies": [],
+    "actor": {
+      "id": "apikey:f6e8f6e6-0296-4a3e-bd98-850f435935fd",
+      "type": "api_key",
+      "on_behalf_of": "54e3aa51-d330-4394-b964-21f0fa7b5c47"
+    },
+    "outcome": {
+      "gaps": {
+        "low": 0,
+        "high": 1,
+        "total": 1,
+        "medium": 0
+      },
+      "rules": 4,
+      "covered": 3,
+      "partial": 1,
+      "not_covered": 0,
+      "input_sha256": "a9c028b6d3df5e09181f2e7443b1cba4af903af70e00ed6eb66896481afcfe1d",
+      "not_applicable": 1,
+      "scorer_version": "1.0.0",
+      "covered_percent": "75.0"
+    }
+  },
+  "record_hash": "e3542562ffd94e8b3f7a5f90c19899496cbd6faaa85b6b9c812c840533d1ab22"
+}

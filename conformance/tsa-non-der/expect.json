@@ -1,0 +1,17 @@
+{
+  "digest": "3b14475c3265bbc441c2563b9bd14e8137ccb8eaf248be424d0916c475324d79",
+  "kind": "tsa_token",
+  "nonce": 7,
+  "tokens": {
+    "token-signed-as-sent.tsr": {
+      "reason": "bad_signature",
+      "tsa_cert": "tsa-as-sent.pem",
+      "valid": false
+    },
+    "token-signed-der.tsr": {
+      "reason": "valid",
+      "tsa_cert": "tsa-der.pem",
+      "valid": true
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "format": "provance-monitor-event-proof",
+  "expect": {
+    "valid": true,
+    "failed_layers": []
+  },
+  "proof": {
+    "event": {
+      "schema": "monitor-event/1",
+      "system_id": "50048334-b0aa-4661-acfa-31d0c3ffc6fa",
+      "event_id": "03316607-efb5-4092-bfad-2e024c649d98",
+      "received_at": "2026-11-28T07:20:00.000002Z",
+      "occurred_at": "2026-11-28T07:20:00.000000Z",
+      "kind": "custom",
+      "model_call": null,
+      "prompt_sha256": null,
+      "output_sha256": null,
+      "policy": null,
+      "outcome": {
+        "status": "ok",
+        "code": null
+      },
+      "human": null,
+      "session_ref_sha256": null,
+      "attributes": {
+        "i": 2
+      },
+      "clock_skew": false
+    },
+    "event_sha256": "81e0a3d5a0e5336c1e886cdd4ddedd8506174be2a21ef2cc97422d79a81e5746",
+    "window": {
+      "system_id": "50048334-b0aa-4661-acfa-31d0c3ffc6fa",
+      "window_start": "2026-11-28T07:00:00+00:00",
+      "tree_size": 5,
+      "late": true
+    },
+    "proof": {
+      "leaf_index": 2,
+      "tree_size": 5,
+      "leaf_hash": "207ea5d85bbf4755fd221f9b1ff1040ece88c5ffe3ee939a4e5aa5ead1a831d1",
+      "path": [
+        "d80cad8ca0183c4a43a2699561598ed58e87b8ad908d8bb81d4a2d864f4028c9",
+        "984d61b0189ac34e1fc0e32eb327da629e4267ad62f0cd11869b194ac9e47a69",
+        "725642e192b8abfbb54574b811dbb1c7841799f9a9d6c55357b8c1409ee542b2"
+      ],
+      "root": "0f39e0601bbdd1093d0dd3b659423c35674fe92f03db202ba60e68d381241197",
+      "leaf": "81e0a3d5a0e5336c1e886cdd4ddedd8506174be2a21ef2cc97422d79a81e5746",
+      "leaf_rule": "RFC 9162 section 2.1.1: leaf hash = SHA-256(0x00 || leaf), node hash = SHA-256(0x01 || left || right)"
+    },
+    "seal": {
+      "scope": "monitor_window",
+      "scope_id": "50048334-b0aa-4661-acfa-31d0c3ffc6fa/2026-11-28T07:00:00Z",
+      "chain_id": "monitor:50048334-b0aa-4661-acfa-31d0c3ffc6fa",
+      "tree_size": 5,
+      "merkle_root": "0f39e0601bbdd1093d0dd3b659423c35674fe92f03db202ba60e68d381241197",
+      "statement": {
+        "chain_id": "monitor:50048334-b0aa-4661-acfa-31d0c3ffc6fa",
+        "hash": "SHA-256",
+        "leaf_kind": "record_hash",
+        "leaf_rule": "RFC 9162 section 2.1.1: leaf hash = SHA-256(0x00 || leaf), node hash = SHA-256(0x01 || left || right)",
+        "merkle_root": "0f39e0601bbdd1093d0dd3b659423c35674fe92f03db202ba60e68d381241197",
+        "scope": "monitor_window",
+        "scope_id": "50048334-b0aa-4661-acfa-31d0c3ffc6fa/2026-11-28T07:00:00Z",
+        "sealed_at": "2026-11-28T09:57:53.956664Z",
+        "tenant_id": "454dbef1-3868-4845-88bc-82f46a1fac0f",
+        "tree_size": 5,
+        "type": "https://provancelabs.org/provenance/seal/v1"
+      },
+      "signature": {
+        "value": "sJNGlh1ol6hU0S+NfrNlC6UIA4ozemiFSS7AEA4q7lQB5pwFTKa7BiKuQvcnAjDN03xDoFIqC2DgUnqTMWM8AA==",
+        "key_id": "874036b3fbafc64c",
+        "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+        "algorithm": "Ed25519",
+        "signed_content": "RFC 8785 (JCS) canonical form of the seal statement",
+        "canonicalization": "RFC 8785 (JCS)"
+      },
+      "key_id": "874036b3fbafc64c",
+      "ledger_record_id": "b6681724-6c15-40b8-be7d-8469f7eed003"
+    },
+    "checkpoint": {
+      "checkpoint_id": "d8e58b8d-37c2-4bb2-a0dd-0adc6d2eff40",
+      "sequence": 1,
+      "tsa_status": "untimestamped"
+    }
+  }
+}

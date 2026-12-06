@@ -1,0 +1,46 @@
+{
+  "statement": {
+    "basis": "oscal-profile",
+    "created_at": "2026-12-04T20:45:35.653446Z",
+    "created_by": "test-operator",
+    "environment": "development",
+    "file_sha256": "90dd9253c06b64621954e1563b5a1ad487bc65caca7c93ab7d4f811dc54cac5d",
+    "members": [
+      {
+        "parameters": {
+          "criticality": "high"
+        },
+        "position": 0,
+        "rule_id": "fd523128-99e2-4f8d-aae2-e40e1d5dc7ee",
+        "rule_ref": "ism:TBD6E96C4-0"
+      },
+      {
+        "parameters": {},
+        "position": 1,
+        "rule_id": "404f69c7-123d-4551-98ca-e1b51a3a10fd",
+        "rule_ref": "ism:TBD6E96C4-2"
+      }
+    ],
+    "oscal_uuid": "a3bd76ed-1930-42a9-af5b-35e999a37530",
+    "pack_key": "t-wp4-cd99f381ba",
+    "pack_version_id": "e5951535-14de-4727-a8b3-edb62e4cde3d",
+    "release": {
+      "release_id": "63a9f71d-ea96-4590-b8f8-7770aa7caa07",
+      "rules_sha256": "c2b94ccba9fd77573c13bcc80cb33a7280eb32769dfd0a20f58145360cdd86c8",
+      "source_key": "ism",
+      "version": "test-BD6E96C4"
+    },
+    "title": "Test pack",
+    "type": "https://provancelabs.org/rules/pack-version/v1",
+    "version": 1
+  },
+  "signature": {
+    "value": "kM6S8EgQIkQEC9Jds5Wq7b9GG8zOgBnfyz8pqvv5zwNnssoLWRozPylEaMJgpzSV253gNuVgSNyt/O3fQ0XUBQ==",
+    "key_id": "e3ed69cdf449ecc2",
+    "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+    "algorithm": "Ed25519",
+    "signed_content": "RFC 8785 (JCS) canonical form of the rule pack version statement",
+    "canonicalization": "RFC 8785 (JCS)"
+  },
+  "statement_sha256": "1e2e7c13cee4ca4147ebf9c827160594f7f1381225703fa754513f6d1c416bc6"
+}

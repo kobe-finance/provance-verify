@@ -49,7 +49,7 @@ if git grep -nIE -f "$PATTERNS" -- . ':!scripts/ci/secret_scan.sh'; then
     status=1
 fi
 
-tracked_env="$(git ls-files | grep -E '(^|/)\.env(\..+)?$' | grep -vE '(^|/)\.env\.example$' || true)"
+tracked_env="$(git ls-files | grep -E '(^|/)[^/]*\.env(\..+)?$' | grep -vE '(^|/)\.env\.example$' || true)"
 # Key stores and PEM files. A .pem that holds only certificates (public data,
 # e.g. a test TSA's chain in provance-verify's fixtures) is allowed; one with
 # any other block, or none, is reported.

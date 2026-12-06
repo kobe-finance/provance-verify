@@ -1,0 +1,298 @@
+{
+  "from_set": "rules",
+  "generation": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "predicate": {
+      "actor": {
+        "id": "apikey:f6e8f6e6-0296-4a3e-bd98-850f435935fd",
+        "on_behalf_of": "54e3aa51-d330-4394-b964-21f0fa7b5c47",
+        "type": "api_key"
+      },
+      "buildDefinition": {
+        "buildType": "https://provancelabs.org/attestations/generation/v1#matrix_approval",
+        "externalParameters": {
+          "activity": "matrix_approval",
+          "batch_id": null,
+          "context": {
+            "statement_type": "https://provancelabs.org/rules/matrix-approval/v1"
+          }
+        },
+        "resolvedDependencies": [
+          {
+            "annotations": {
+              "kind": "engine_rule_score",
+              "version": null
+            },
+            "digest": {
+              "sha256": "5e94f0ab492d84108e74f79eefe9763df8c9558085ad1ee83830cca5f1ed53ff"
+            },
+            "uri": "provance:engine_rule_score/263eb37c-c229-4e8a-8e6f-a5614fe2ac17"
+          },
+          {
+            "annotations": {
+              "kind": "engine_rule_set",
+              "version": 3
+            },
+            "digest": {
+              "sha256": "0f742bc0350523995280c0d56c54c32fd489b230a81bbf061434cd2dc7dc6a98"
+            },
+            "uri": "provance:engine_rule_set/0e06e906-371d-49ec-b1e4-d9f3a84b6c4a@3"
+          },
+          {
+            "annotations": {
+              "kind": "engine_rule_gap_decision",
+              "version": null
+            },
+            "digest": {
+              "sha256": "ebb620159e24b42437d5d2c51fa1d9a3b73999212f261917edf2a343606159b4"
+            },
+            "uri": "provance:engine_rule_gap_decision/0a910d8a-06d7-47da-891a-01e3a600d154"
+          }
+        ]
+      },
+      "modelCall": null,
+      "outcome": {
+        "key_id": "9d893b2752978803",
+        "signature": {
+          "algorithm": "Ed25519",
+          "canonicalization": "RFC 8785 (JCS)",
+          "key_id": "9d893b2752978803",
+          "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+          "signed_content": "RFC 8785 (JCS) canonical form of the compliance matrix approval statement",
+          "value": "nDkqIpKZTEv4PoExRGACdSiwmiTMc3q0TXTarqHIpNVg23ey9OwR7jWBKHXJt6vKo4E1KbTZytaDzxyAWXgjDA=="
+        },
+        "statement": {
+          "approval_id": "77f80e3e-93ba-474b-8241-c33982958060",
+          "approved_at": "2026-11-26T08:12:03.229344Z",
+          "approved_by": "54e3aa51-d330-4394-b964-21f0fa7b5c47",
+          "disclaimer": "This score measures coverage of the selected rules. It is not a certification or legal advice.",
+          "gap_decisions": [
+            {
+              "decision": "fix",
+              "id": "0a910d8a-06d7-47da-891a-01e3a600d154",
+              "rule_ref": "ism:T268D3AAC-3",
+              "severity": "high",
+              "sha256": "ebb620159e24b42437d5d2c51fa1d9a3b73999212f261917edf2a343606159b4"
+            }
+          ],
+          "gaps": {
+            "high": 1,
+            "low": 0,
+            "medium": 0,
+            "total": 1
+          },
+          "packs": [
+            {
+              "pack_key": "t-wp4-7b5d92f4a8",
+              "pack_version_id": "56998dbf-44d2-431f-a217-9450d5ea8e21",
+              "statement_sha256": "53d98c11b4195d40ed9297d9edf50d8db7a152e917facbf375057b1ffae13c2a",
+              "version": 1
+            }
+          ],
+          "project_id": "3d19910b-f933-469f-a735-5bfaf906f5eb",
+          "rule_set": {
+            "content_sha256": "0f742bc0350523995280c0d56c54c32fd489b230a81bbf061434cd2dc7dc6a98",
+            "id": "0e06e906-371d-49ec-b1e4-d9f3a84b6c4a",
+            "version": 3
+          },
+          "score": {
+            "id": "263eb37c-c229-4e8a-8e6f-a5614fe2ac17",
+            "input_sha256": "a9c028b6d3df5e09181f2e7443b1cba4af903af70e00ed6eb66896481afcfe1d",
+            "result_sha256": "5e94f0ab492d84108e74f79eefe9763df8c9558085ad1ee83830cca5f1ed53ff",
+            "scorer_version": "1.0.0"
+          },
+          "tenant_id": "557c7ca2-0f03-4be2-b3b9-6ce0dc688fdc",
+          "type": "https://provancelabs.org/rules/matrix-approval/v1",
+          "undecided_gaps": []
+        }
+      },
+      "policies": [],
+      "record": {
+        "chain_id": "engine:3d19910b-f933-469f-a735-5bfaf906f5eb",
+        "format_version": 2,
+        "position": 9,
+        "record_hash": "63044f6c7b16844a3b9910aa62d99346628b4706cba2367ec2b6fa2fe545029c",
+        "record_id": "e1e2e497-838e-442a-b207-a63d1117f1df",
+        "record_type": "matrix_approval"
+      },
+      "runDetails": {
+        "builder": {
+          "id": "https://provancelabs.org/builders/provance-api",
+          "version": {
+            "git_sha": null,
+            "provance-api": "2.0.0a0"
+          }
+        },
+        "metadata": {
+          "finishedOn": null,
+          "recordedAt": "2026-11-26T08:12:03.229834Z",
+          "startedOn": null
+        }
+      }
+    },
+    "predicateType": "https://provancelabs.org/attestations/generation/v1",
+    "subject": [
+      {
+        "digest": {
+          "sha256": "63044f6c7b16844a3b9910aa62d99346628b4706cba2367ec2b6fa2fe545029c"
+        },
+        "name": "provance:record/e1e2e497-838e-442a-b207-a63d1117f1df"
+      },
+      {
+        "digest": {
+          "sha256": "0f70208376fefc0538dd34b716579565cd2efbee2dd92e2643a8961acf85cd08"
+        },
+        "name": "provance:engine_matrix_approval/77f80e3e-93ba-474b-8241-c33982958060"
+      }
+    ]
+  },
+  "slsa": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+      {
+        "digest": {
+          "sha256": "63044f6c7b16844a3b9910aa62d99346628b4706cba2367ec2b6fa2fe545029c"
+        },
+        "name": "provance:record/e1e2e497-838e-442a-b207-a63d1117f1df"
+      },
+      {
+        "digest": {
+          "sha256": "0f70208376fefc0538dd34b716579565cd2efbee2dd92e2643a8961acf85cd08"
+        },
+        "name": "provance:engine_matrix_approval/77f80e3e-93ba-474b-8241-c33982958060"
+      }
+    ],
+    "predicateType": "https://slsa.dev/provenance/v1",
+    "predicate": {
+      "buildDefinition": {
+        "buildType": "https://provancelabs.org/buildtypes/matrix_approval/v1",
+        "externalParameters": {
+          "activity": "matrix_approval",
+          "batch_id": null,
+          "context": {
+            "statement_type": "https://provancelabs.org/rules/matrix-approval/v1"
+          }
+        },
+        "internalParameters": {
+          "record": {
+            "chain_id": "engine:3d19910b-f933-469f-a735-5bfaf906f5eb",
+            "format_version": 2,
+            "position": 9,
+            "record_hash": "63044f6c7b16844a3b9910aa62d99346628b4706cba2367ec2b6fa2fe545029c",
+            "record_id": "e1e2e497-838e-442a-b207-a63d1117f1df",
+            "record_type": "matrix_approval"
+          },
+          "modelCall": null,
+          "policies": [],
+          "actor": {
+            "id": "apikey:f6e8f6e6-0296-4a3e-bd98-850f435935fd",
+            "on_behalf_of": "54e3aa51-d330-4394-b964-21f0fa7b5c47",
+            "type": "api_key"
+          },
+          "outcome": {
+            "key_id": "9d893b2752978803",
+            "signature": {
+              "algorithm": "Ed25519",
+              "canonicalization": "RFC 8785 (JCS)",
+              "key_id": "9d893b2752978803",
+              "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+              "signed_content": "RFC 8785 (JCS) canonical form of the compliance matrix approval statement",
+              "value": "nDkqIpKZTEv4PoExRGACdSiwmiTMc3q0TXTarqHIpNVg23ey9OwR7jWBKHXJt6vKo4E1KbTZytaDzxyAWXgjDA=="
+            },
+            "statement": {
+              "approval_id": "77f80e3e-93ba-474b-8241-c33982958060",
+              "approved_at": "2026-11-26T08:12:03.229344Z",
+              "approved_by": "54e3aa51-d330-4394-b964-21f0fa7b5c47",
+              "disclaimer": "This score measures coverage of the selected rules. It is not a certification or legal advice.",
+              "gap_decisions": [
+                {
+                  "decision": "fix",
+                  "id": "0a910d8a-06d7-47da-891a-01e3a600d154",
+                  "rule_ref": "ism:T268D3AAC-3",
+                  "severity": "high",
+                  "sha256": "ebb620159e24b42437d5d2c51fa1d9a3b73999212f261917edf2a343606159b4"
+                }
+              ],
+              "gaps": {
+                "high": 1,
+                "low": 0,
+                "medium": 0,
+                "total": 1
+              },
+              "packs": [
+                {
+                  "pack_key": "t-wp4-7b5d92f4a8",
+                  "pack_version_id": "56998dbf-44d2-431f-a217-9450d5ea8e21",
+                  "statement_sha256": "53d98c11b4195d40ed9297d9edf50d8db7a152e917facbf375057b1ffae13c2a",
+                  "version": 1
+                }
+              ],
+              "project_id": "3d19910b-f933-469f-a735-5bfaf906f5eb",
+              "rule_set": {
+                "content_sha256": "0f742bc0350523995280c0d56c54c32fd489b230a81bbf061434cd2dc7dc6a98",
+                "id": "0e06e906-371d-49ec-b1e4-d9f3a84b6c4a",
+                "version": 3
+              },
+              "score": {
+                "id": "263eb37c-c229-4e8a-8e6f-a5614fe2ac17",
+                "input_sha256": "a9c028b6d3df5e09181f2e7443b1cba4af903af70e00ed6eb66896481afcfe1d",
+                "result_sha256": "5e94f0ab492d84108e74f79eefe9763df8c9558085ad1ee83830cca5f1ed53ff",
+                "scorer_version": "1.0.0"
+              },
+              "tenant_id": "557c7ca2-0f03-4be2-b3b9-6ce0dc688fdc",
+              "type": "https://provancelabs.org/rules/matrix-approval/v1",
+              "undecided_gaps": []
+            }
+          },
+          "recordedAt": "2026-11-26T08:12:03.229834Z"
+        },
+        "resolvedDependencies": [
+          {
+            "annotations": {
+              "kind": "engine_rule_score",
+              "version": null
+            },
+            "digest": {
+              "sha256": "5e94f0ab492d84108e74f79eefe9763df8c9558085ad1ee83830cca5f1ed53ff"
+            },
+            "uri": "provance:engine_rule_score/263eb37c-c229-4e8a-8e6f-a5614fe2ac17"
+          },
+          {
+            "annotations": {
+              "kind": "engine_rule_set",
+              "version": 3
+            },
+            "digest": {
+              "sha256": "0f742bc0350523995280c0d56c54c32fd489b230a81bbf061434cd2dc7dc6a98"
+            },
+            "uri": "provance:engine_rule_set/0e06e906-371d-49ec-b1e4-d9f3a84b6c4a@3"
+          },
+          {
+            "annotations": {
+              "kind": "engine_rule_gap_decision",
+              "version": null
+            },
+            "digest": {
+              "sha256": "ebb620159e24b42437d5d2c51fa1d9a3b73999212f261917edf2a343606159b4"
+            },
+            "uri": "provance:engine_rule_gap_decision/0a910d8a-06d7-47da-891a-01e3a600d154"
+          }
+        ]
+      },
+      "runDetails": {
+        "builder": {
+          "id": "https://provancelabs.org/builders/provance-api",
+          "version": {
+            "provance-api": "2.0.0a0"
+          }
+        },
+        "metadata": {
+          "invocationId": "provance:record/e1e2e497-838e-442a-b207-a63d1117f1df"
+        }
+      }
+    }
+  },
+  "expect": {
+    "valid": true
+  }
+}

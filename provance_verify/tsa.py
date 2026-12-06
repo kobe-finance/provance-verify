@@ -8,7 +8,9 @@ A token is CMS SignedData (RFC 5652) over a TSTInfo. It verifies when:
   statement, and its nonce is the one the checkpoint recorded;
 - its signed attributes name the TSTInfo content type and digest, and
   SigningCertificate(V2) names the signing certificate;
-- the CMS signature verifies with that certificate, which has the critical
+- the CMS signature, over the DER of the signed attributes (re-encoded as
+  the producer does, whatever form the token carries them in: SDK-017),
+  verifies with that certificate, which has the critical
   time-stamping extended key usage (RFC 3161 §2.3) and chains, by signatures,
   to a certificate given with ``--tsa-cert``; every certificate on the path
   was valid at the token's time.
@@ -76,12 +78,34 @@ def _digest(oid: str, data: bytes) -> bytes:
     return hashlib.new(_DIGESTS[oid][0], data).digest()
 
 
+def _attribute_parts(attribute: der.Node) -> tuple[der.Node, der.Node]:
+    parts = der.expect(attribute, der.SEQUENCE, "attribute").children()
+    if len(parts) != 2:
+        raise der.DERError("an attribute is not a type and its values")
+    return der.expect(parts[0], der.OID, "attribute type"), der.expect(parts[1], der.SET, "attribute values")
+
+
 def _attributes(node: der.Node) -> dict[str, list[der.Node]]:
     out: dict[str, list[der.Node]] = {}
     for attribute in node.children():
-        oid_node, values = attribute.children()
-        out.setdefault(der.oid(oid_node), []).extend(der.expect(values, der.SET, "attribute values").children())
+        oid_node, values = _attribute_parts(attribute)
+        out.setdefault(der.oid(oid_node), []).extend(values.children())
     return out
+
+
+def signed_attributes_der(node: der.Node) -> bytes:
+    """The bytes the CMS signature covers: the DER of the signed attributes as an untagged SET OF
+    (RFC 5652 §5.4), whatever form the token carries them in (SDK-017).
+
+    The producer's rule (provance-api ``tsa.verify_token``): the attributes, and each attribute's
+    values, are put in DER SET OF order with the shortest lengths; each value is kept as encoded.
+    """
+    attributes = []
+    for attribute in node.children():
+        oid_node, values = _attribute_parts(attribute)
+        body = der.encode(der.OID, oid_node.content) + der.set_of([v.raw for v in values.children()])
+        attributes.append(der.encode(der.SEQUENCE, body))
+    return der.set_of(attributes)
 
 
 def _one(attributes: dict[str, list[der.Node]], oid: str) -> der.Node | None:
@@ -234,7 +258,7 @@ def _verify(token: bytes, digest: bytes, nonce: int | None, trusted: Sequence[x5
     signer = _signer(sid, [*pool, *trusted])
     _check_signing_certificate(attributes, signer)
     # Signed over the DER of the signed attributes as an untagged SET OF (RFC 5652 §5.4).
-    _verify_signature(signer, der.octets(signature), b"\x31" + signed_attrs.raw[1:], digest_oid,
+    _verify_signature(signer, der.octets(signature), signed_attributes_der(signed_attrs), digest_oid,
                       der.oid(signature_alg.children()[0]))
     try:
         usage = signer.extensions.get_extension_for_class(x509.ExtendedKeyUsage)

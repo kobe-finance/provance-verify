@@ -1,0 +1,10 @@
+{
+  "kind": "scan_check",
+  "vectors": [
+    "conformance-scan_check-failing.json",
+    "conformance-scan_check-overridden.json",
+    "conformance-scan_check-passing.json",
+    "conformance-scan_check-swapped_head.json",
+    "conformance-scan_check-tampered_override.json"
+  ]
+}

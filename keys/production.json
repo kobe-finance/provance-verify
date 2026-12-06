@@ -1,0 +1,17 @@
+{
+  "algorithm": "Ed25519",
+  "key_id": "84007615c2d88c8d",
+  "public_key": "cTJOgINrAArGKWqNyU6wI+ViBhPY32P2r43nGPeCgK4=",
+  "signer": "Provance",
+  "environment": "production",
+  "key_id_scheme": "first 16 hex characters of SHA-256 over the raw 32-byte Ed25519 public key",
+  "keys": [
+    {
+      "key_id": "84007615c2d88c8d",
+      "algorithm": "Ed25519",
+      "public_key": "cTJOgINrAArGKWqNyU6wI+ViBhPY32P2r43nGPeCgK4=",
+      "status": "current",
+      "retired_at": null
+    }
+  ]
+}

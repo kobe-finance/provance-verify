@@ -1,0 +1,160 @@
+{
+  "from_set": "studio",
+  "generation": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "predicate": {
+      "actor": {
+        "id": "5f05ce4b-6191-4618-85ef-7c74e397087b",
+        "on_behalf_of": null,
+        "type": "user"
+      },
+      "buildDefinition": {
+        "buildType": "https://provancelabs.org/attestations/generation/v1#thread_message",
+        "externalParameters": {
+          "activity": "thread_message",
+          "batch_id": null,
+          "context": {
+            "item_number": 1,
+            "kind": "studio",
+            "mode": "ask",
+            "phase_type": "sprint",
+            "role": "user",
+            "thread_id": "8ea756c4-b2b5-4a91-919b-62bf40aaebfa"
+          }
+        },
+        "resolvedDependencies": [
+          {
+            "annotations": {
+              "kind": "engine_artifact",
+              "version": 1
+            },
+            "digest": {
+              "sha256": "00368f780fb6ba2d3878db1ed89be53c9c0fbca67e533f0dd80f069047afc32a"
+            },
+            "uri": "provance:engine_artifact/20a41922-656f-4929-8645-0ef031fefb1c@1"
+          }
+        ]
+      },
+      "modelCall": null,
+      "outcome": {},
+      "policies": [],
+      "record": {
+        "chain_id": "engine:679f254e-eadb-426c-9969-4c8a1d064579",
+        "format_version": 2,
+        "position": 1,
+        "record_hash": "eee939487c0069da25dd6e541895f2bb2e663ffe47d68c435e2d4f6c39a17840",
+        "record_id": "13a16818-d999-4fff-9c3d-113c47a95cf2",
+        "record_type": "thread_message"
+      },
+      "runDetails": {
+        "builder": {
+          "id": "https://provancelabs.org/builders/provance-api",
+          "version": {
+            "git_sha": null,
+            "provance-api": "2.0.0a0"
+          }
+        },
+        "metadata": {
+          "finishedOn": null,
+          "recordedAt": "2026-11-25T14:34:51.599579Z",
+          "startedOn": null
+        }
+      }
+    },
+    "predicateType": "https://provancelabs.org/attestations/generation/v1",
+    "subject": [
+      {
+        "digest": {
+          "sha256": "eee939487c0069da25dd6e541895f2bb2e663ffe47d68c435e2d4f6c39a17840"
+        },
+        "name": "provance:record/13a16818-d999-4fff-9c3d-113c47a95cf2"
+      },
+      {
+        "digest": {
+          "sha256": "7603b7e4f2fc189bb41f17308ebd12ff746cc617b1f97d35f2347d2624c46a7f"
+        },
+        "name": "provance:engine_thread_message/c4d3bf91-3177-4727-b26e-f3a474f5b871"
+      }
+    ]
+  },
+  "slsa": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+      {
+        "digest": {
+          "sha256": "eee939487c0069da25dd6e541895f2bb2e663ffe47d68c435e2d4f6c39a17840"
+        },
+        "name": "provance:record/13a16818-d999-4fff-9c3d-113c47a95cf2"
+      },
+      {
+        "digest": {
+          "sha256": "7603b7e4f2fc189bb41f17308ebd12ff746cc617b1f97d35f2347d2624c46a7f"
+        },
+        "name": "provance:engine_thread_message/c4d3bf91-3177-4727-b26e-f3a474f5b871"
+      }
+    ],
+    "predicateType": "https://slsa.dev/provenance/v1",
+    "predicate": {
+      "buildDefinition": {
+        "buildType": "https://provancelabs.org/buildtypes/thread_message/v1",
+        "externalParameters": {
+          "activity": "thread_message",
+          "batch_id": null,
+          "context": {
+            "item_number": 1,
+            "kind": "studio",
+            "mode": "ask",
+            "phase_type": "sprint",
+            "role": "user",
+            "thread_id": "8ea756c4-b2b5-4a91-919b-62bf40aaebfa"
+          }
+        },
+        "internalParameters": {
+          "record": {
+            "chain_id": "engine:679f254e-eadb-426c-9969-4c8a1d064579",
+            "format_version": 2,
+            "position": 1,
+            "record_hash": "eee939487c0069da25dd6e541895f2bb2e663ffe47d68c435e2d4f6c39a17840",
+            "record_id": "13a16818-d999-4fff-9c3d-113c47a95cf2",
+            "record_type": "thread_message"
+          },
+          "modelCall": null,
+          "policies": [],
+          "actor": {
+            "id": "5f05ce4b-6191-4618-85ef-7c74e397087b",
+            "on_behalf_of": null,
+            "type": "user"
+          },
+          "outcome": {},
+          "recordedAt": "2026-11-25T14:34:51.599579Z"
+        },
+        "resolvedDependencies": [
+          {
+            "annotations": {
+              "kind": "engine_artifact",
+              "version": 1
+            },
+            "digest": {
+              "sha256": "00368f780fb6ba2d3878db1ed89be53c9c0fbca67e533f0dd80f069047afc32a"
+            },
+            "uri": "provance:engine_artifact/20a41922-656f-4929-8645-0ef031fefb1c@1"
+          }
+        ]
+      },
+      "runDetails": {
+        "builder": {
+          "id": "https://provancelabs.org/builders/provance-api",
+          "version": {
+            "provance-api": "2.0.0a0"
+          }
+        },
+        "metadata": {
+          "invocationId": "provance:record/13a16818-d999-4fff-9c3d-113c47a95cf2"
+        }
+      }
+    }
+  },
+  "expect": {
+    "valid": true
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "17d86e6b-80c0-48ef-8e5a-2122acf1dfdb",
+  "project_id": "b8951b80-6d65-4bc1-af0d-004aa1dc9c92",
+  "score_id": "f31fe6cd-2bb8-4b66-b3a2-3dd2a0a76f13",
+  "statement": {
+    "gaps": {
+      "low": 0,
+      "high": 1,
+      "total": 1,
+      "medium": 0
+    },
+    "type": "https://provancelabs.org/rules/matrix-approval/v1",
+    "packs": [
+      {
+        "version": 1,
+        "pack_key": "t-wp4-7f2c4d3fd2",
+        "pack_version_id": "07fd26a0-7697-44a8-a437-6f103ba3561d",
+        "statement_sha256": "fb2895fe4371ff229c9945ec6c4f3d8f384211d7629b87b3d9902fde1b6ce390"
+      }
+    ],
+    "score": {
+      "id": "f31fe6cd-2bb8-4b66-b3a2-3dd2a0a76f13",
+      "input_sha256": "ee5dd7415cd23cd76d1fd3f923f19062327fc2208aea9cf724c656d5c194f2a7",
+      "result_sha256": "9c2ec309d29c1534318b43cd387b2ae28bfeb3304d31757b97402f1aba619698",
+      "scorer_version": "1.0.0"
+    },
+    "rule_set": {
+      "id": "66c8ee79-68a9-43d2-b94b-5d10643424ec",
+      "version": 3,
+      "content_sha256": "3a137739373303f3bb4953fac37695bfd3da1cb260f33fa433ebb31edad7f411"
+    },
+    "tenant_id": "b0d216be-dad7-4cda-9fee-27b7b9c01ff9",
+    "disclaimer": "This score measures coverage of the selected rules. It is not a certification or legal advice.",
+    "project_id": "b8951b80-6d65-4bc1-af0d-004aa1dc9c92",
+    "approval_id": "17d86e6b-80c0-48ef-8e5a-2122acf1dfdb",
+    "approved_at": "2026-11-27T04:26:47.263777Z",
+    "approved_by": "027955cb-e413-4af8-a774-0676573b8541",
+    "gap_decisions": [
+      {
+        "id": "a8c55dc8-33e7-4292-8c24-7597f497aaf5",
+        "sha256": "4dbf1552c2c27af9f129746b27cb89edc97b3f6b08b1e605db568d8efbd0e0fa",
+        "decision": "fix",
+        "rule_ref": "ism:T360824B3-3",
+        "severity": "high"
+      }
+    ],
+    "undecided_gaps": []
+  },
+  "statement_sha256": "f7c655838f44b9e92ef55e1247b83ef236d7ef397072b708c18b9f8507882b23",
+  "signature": {
+    "value": "74Yt4GmOIOHiytiCwUMX4AUpWj/2r8rSurJ82fPtTPOZRbKdPeXJDbs1PYb7VFZwhuDdvldfy5S/eOHU90MOCQ==",
+    "key_id": "443c24243480e37f",
+    "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+    "algorithm": "Ed25519",
+    "signed_content": "RFC 8785 (JCS) canonical form of the compliance matrix approval statement",
+    "canonicalization": "RFC 8785 (JCS)"
+  },
+  "key_id": "443c24243480e37f",
+  "ledger_record_id": "688f9243-161c-4ab3-8b2e-dc9a8d500ed9",
+  "approved_by": "027955cb-e413-4af8-a774-0676573b8541",
+  "approved_at": "2026-11-27T04:26:47.263777Z"
+}

@@ -1,0 +1,54 @@
+{
+  "record_type": "thread_message",
+  "record": {
+    "format_version": 2,
+    "record_id": "13a16818-d999-4fff-9c3d-113c47a95cf2",
+    "chain_id": "engine:679f254e-eadb-426c-9969-4c8a1d064579",
+    "tenant_id": "b95ca5e6-8dbc-4ef7-979a-b443b87d024e",
+    "prev_hash": "c84b1da3da81b99dbc60787edd5bcdcd96ac526e84cc7973dcff8623173d252e",
+    "record_type": "thread_message",
+    "recorded_at": "2026-11-25T14:34:51.599579Z",
+    "subject": {
+      "id": "c4d3bf91-3177-4727-b26e-f3a474f5b871",
+      "kind": "engine_thread_message",
+      "sha256": "7603b7e4f2fc189bb41f17308ebd12ff746cc617b1f97d35f2347d2624c46a7f",
+      "version": null
+    },
+    "activity": {
+      "kind": "thread_message",
+      "tool": {
+        "git_sha": null,
+        "service": "provance-api",
+        "version": "2.0.0a0"
+      },
+      "context": {
+        "kind": "studio",
+        "mode": "ask",
+        "role": "user",
+        "thread_id": "8ea756c4-b2b5-4a91-919b-62bf40aaebfa",
+        "phase_type": "sprint",
+        "item_number": 1
+      },
+      "batch_id": null,
+      "ended_at": null,
+      "started_at": null
+    },
+    "inputs": [
+      {
+        "id": "20a41922-656f-4929-8645-0ef031fefb1c",
+        "kind": "engine_artifact",
+        "sha256": "00368f780fb6ba2d3878db1ed89be53c9c0fbca67e533f0dd80f069047afc32a",
+        "version": 1
+      }
+    ],
+    "model_call": null,
+    "policies": [],
+    "actor": {
+      "id": "5f05ce4b-6191-4618-85ef-7c74e397087b",
+      "type": "user",
+      "on_behalf_of": null
+    },
+    "outcome": {}
+  },
+  "record_hash": "eee939487c0069da25dd6e541895f2bb2e663ffe47d68c435e2d4f6c39a17840"
+}

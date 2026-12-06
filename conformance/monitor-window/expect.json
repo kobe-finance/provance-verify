@@ -1,0 +1,19 @@
+{
+  "kind": "monitor_record_proof",
+  "vectors": {
+    "window-empty.json": {
+      "valid": true,
+      "failed_layers": []
+    },
+    "window-events.json": {
+      "valid": true,
+      "failed_layers": []
+    },
+    "window-empty-claims-an-event.json": {
+      "valid": false,
+      "failed_layers": [
+        "seal"
+      ]
+    }
+  }
+}

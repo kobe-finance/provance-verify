@@ -1,0 +1,124 @@
+{
+  "from_set": "evidence-pack-cra",
+  "generation": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "predicate": {
+      "actor": {
+        "id": "provance",
+        "on_behalf_of": null,
+        "type": "system"
+      },
+      "buildDefinition": {
+        "buildType": "https://provancelabs.org/attestations/generation/v1#gate_certificate",
+        "externalParameters": {
+          "activity": "gate_certificate",
+          "batch_id": null,
+          "context": {}
+        },
+        "resolvedDependencies": []
+      },
+      "modelCall": null,
+      "outcome": {},
+      "policies": [],
+      "record": {
+        "chain_id": "engine:101dbdae-eea2-4b6a-953f-166aef136771",
+        "format_version": 2,
+        "position": 13,
+        "record_hash": "e6e0a951650967b5ffcb075bc7c0f63b1186b02a73b286a18a90b96d436fcaff",
+        "record_id": "5074b7ae-e568-49f4-be98-eb0057d1ee53",
+        "record_type": "gate_certificate"
+      },
+      "runDetails": {
+        "builder": {
+          "id": "https://provancelabs.org/builders/provance-api",
+          "version": {
+            "git_sha": null,
+            "provance-api": "2.0.0a0"
+          }
+        },
+        "metadata": {
+          "finishedOn": null,
+          "recordedAt": "2026-11-27T05:53:34.375551Z",
+          "startedOn": null
+        }
+      }
+    },
+    "predicateType": "https://provancelabs.org/attestations/generation/v1",
+    "subject": [
+      {
+        "digest": {
+          "sha256": "e6e0a951650967b5ffcb075bc7c0f63b1186b02a73b286a18a90b96d436fcaff"
+        },
+        "name": "provance:record/5074b7ae-e568-49f4-be98-eb0057d1ee53"
+      },
+      {
+        "digest": {
+          "sha256": "d365a207f34e4be8bb0a024d32f606a3d365a207f34e4be8bb0a024d32f606a3"
+        },
+        "name": "provance:compliance_certificate/252e3e0d-6130-498a-8a46-0e2ae43c3015"
+      }
+    ]
+  },
+  "slsa": {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+      {
+        "digest": {
+          "sha256": "e6e0a951650967b5ffcb075bc7c0f63b1186b02a73b286a18a90b96d436fcaff"
+        },
+        "name": "provance:record/5074b7ae-e568-49f4-be98-eb0057d1ee53"
+      },
+      {
+        "digest": {
+          "sha256": "d365a207f34e4be8bb0a024d32f606a3d365a207f34e4be8bb0a024d32f606a3"
+        },
+        "name": "provance:compliance_certificate/252e3e0d-6130-498a-8a46-0e2ae43c3015"
+      }
+    ],
+    "predicateType": "https://slsa.dev/provenance/v1",
+    "predicate": {
+      "buildDefinition": {
+        "buildType": "https://provancelabs.org/buildtypes/gate_certificate/v1",
+        "externalParameters": {
+          "activity": "gate_certificate",
+          "batch_id": null,
+          "context": {}
+        },
+        "internalParameters": {
+          "record": {
+            "chain_id": "engine:101dbdae-eea2-4b6a-953f-166aef136771",
+            "format_version": 2,
+            "position": 13,
+            "record_hash": "e6e0a951650967b5ffcb075bc7c0f63b1186b02a73b286a18a90b96d436fcaff",
+            "record_id": "5074b7ae-e568-49f4-be98-eb0057d1ee53",
+            "record_type": "gate_certificate"
+          },
+          "modelCall": null,
+          "policies": [],
+          "actor": {
+            "id": "provance",
+            "on_behalf_of": null,
+            "type": "system"
+          },
+          "outcome": {},
+          "recordedAt": "2026-11-27T05:53:34.375551Z"
+        },
+        "resolvedDependencies": []
+      },
+      "runDetails": {
+        "builder": {
+          "id": "https://provancelabs.org/builders/provance-api",
+          "version": {
+            "provance-api": "2.0.0a0"
+          }
+        },
+        "metadata": {
+          "invocationId": "provance:record/5074b7ae-e568-49f4-be98-eb0057d1ee53"
+        }
+      }
+    }
+  },
+  "expect": {
+    "valid": true
+  }
+}

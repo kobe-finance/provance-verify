@@ -1,0 +1,35 @@
+{
+  "format": "provance-scan-public-attestation",
+  "expected": {
+    "repository": "acme-labs/site-62ba99a6"
+  },
+  "expect": {
+    "valid": false,
+    "failed_layers": [
+      "envelope"
+    ]
+  },
+  "attestation": {
+    "format": "provance-scan-public-attestation",
+    "format_version": 1,
+    "run_id": "cef91abe-eab0-4a07-bb74-90347961570d",
+    "predicate_type": "https://provancelabs.org/attestations/scan/v1",
+    "key_id": "4641901e9b73903a",
+    "envelope": {
+      "payloadType": "application/vnd.in-toto+json",
+      "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJwcmVkaWNhdGUiOnsiYWlfcHJvdmVuYW5jZSI6eyJhaV9jb21taXRzIjo5LCJhaV9jb21taXRzX25vdF92aWFfcHVsbF9yZXF1ZXN0IjoyLCJjb21taXRzX2luX3JhbmdlIjoyMDAsImdpdF9haV9ub3Rlc19yZWYiOnRydWUsIm1lcmdlX2NvbW1pdHNfc2tpcHBlZCI6Mywibm90ZXNfZm91bmQiOjEyLCJub3Rlc191bnJlYWRhYmxlIjoxLCJwYXJ0aWFsX3JlYXNvbiI6ImNhbGxfbGltaXQiLCJwdWxsX3JlcXVlc3Rfbm90ZXNfZm91bmQiOjMsInJhbmdlX3RydW5jYXRlZCI6dHJ1ZSwic3F1YXNoZWRfYWlfcHVsbF9yZXF1ZXN0cyI6MSwic3RhbGVfYXBwcm92YWxzIjoxLCJzdGF0dXMiOiJwYXJ0aWFsIn0sImN1cnNvcl9hZ2VudF90cmFjZSI6eyJhaV9saW5lcyI6NDAsImh1bWFuX2xpbmVzIjo1LCJtaXhlZF9saW5lcyI6MCwicmVjb3JkcyI6MiwicmVjb3Jkc19zaGEyNTYiOiI3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3IiwicmVjb3Jkc191bnJlYWRhYmxlIjoxLCJzdGF0dXMiOiJmb3VuZCIsInVua25vd25fbGluZXMiOjJ9LCJkZXRlY3Rvcl9lbmdpbmVfdmVyc2lvbiI6IjEuMC4wIiwiZGV0ZWN0b3Jfc2V0X3ZlcnNpb24iOiIxLjIuMCIsImZpbmRpbmdzIjp7ImJ5X2tpbmQiOnsiYWlfc2RrIjoxLCJwcm9tcHRfZmlsZSI6MX0sInNoYTI1NiI6IjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJ0b3RhbCI6Mn0sIm9ibGlnYXRpb25zIjp7ImJ5X29ibGlnYXRpb24iOnsiYWlfbWFya2luZyI6MiwiaHVtYW5fb3ZlcnNpZ2h0Ijo3LCJsb2dnaW5nIjozLCJyZXRlbnRpb24iOjV9LCJieV9zdGF0dXMiOnsibm90X2FwcGxpY2FibGUiOjE3fSwicnVsZV9tYXBfc2hhMjU2IjoiZmVkOTg5NzQzODU4MDJkZjZjOWVlODkxMGQwY2ZhZThkZWY3YmZiMzNjYjc4YWFmMDc2ODFiZjk0YTQ4MzYwYiIsInNldF92ZXJzaW9uIjoiMS42LjAiLCJzaGEyNTYiOiIzNWE3NDU5NmZlYjU5MDRkYjZiYzJmODhlMjM3NmZkZDhmN2YxZDk1YTY3NGEyZDI0OTA2Mjc2ZjM4ZmUyZjMxIiwidG90YWwiOjE3fSwicmVwb3NpdG9yeSI6eyJmdWxsX25hbWUiOiJhY21lLWxhYnMvc2l0ZS02MmJhOTlhNiIsImdpdGh1Yl9yZXBvc2l0b3J5X2lkIjozNjMwMzI4NzF9LCJydW5faWQiOiJjZWY5MWFiZS1lYWIwLTRhMDctYmI3NC05MDM0Nzk2MTU3MGQiLCJzYm9tIjp7ImRvY3VtZW50X3NoYTI1NiI6IjBmMTUyOWE1MmJmNGM5NzVmOWNjY2RmMzIwZjA4NDE4MWU4ZDg4NGExOGIzN2UxYTcwOGFkZTBlZjU5Zjg2M2QiLCJzcGVjX3ZlcnNpb24iOiIxLjYifSwic2JvbV9nZW5lcmF0b3JfdmVyc2lvbiI6IjEuMS4wIiwic2Nhbm5lZF9hdCI6IjIwMjYtMTEtMzBUMDQ6NTE6NTQuMjMxMTkwWiIsInNraXBwZWRfbGlua3MiOjAsInRyaWdnZXIiOiJtYW51YWwifSwicHJlZGljYXRlVHlwZSI6Imh0dHBzOi8vcHJvdmFuY2VsYWJzLm9yZy9hdHRlc3RhdGlvbnMvc2Nhbi92MSIsInN1YmplY3QiOlt7ImRpZ2VzdCI6eyJnaXRDb21taXQiOiI4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmIn0sIm5hbWUiOiJnaXQraHR0cHM6Ly9naXRodWIuY29tL2FjbWUtbGFicy9zaXRlLTYyYmE5OWE2In1dfQ==",
+      "signatures": [
+        {
+          "keyid": "4641901e9b73903a",
+          "sig": "WzEHv37QfG17VR1+vNMsKXJNhU0zz8btUNW3f9yOD0boQkgQs67EEigqhaqAdIVCBonNvQQFJUnAi1o+fMvSDw=="
+        }
+      ]
+    },
+    "verify": {
+      "command": "provance-verify <owner>-<repo>-attestation.json --keys provance-keys.json --repository <owner>/<repo>",
+      "keys": "GET /v1/engine/provenance/public-key",
+      "withheld": "The run's scan_attestation record, its inclusion path on the repository's chain and the timestamped checkpoint are not public: they carry the organisation's id (and, for a manual run, the id of the person who started it), which their hashes and signatures cover. The organisation can share the full attestation (GET /v1/scan/runs/{run_id}/attestation), which provance-verify checks to the timestamp."
+    },
+    "anchor": null
+  }
+}

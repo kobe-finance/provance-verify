@@ -1,0 +1,191 @@
+{
+  "format": "provance-monitor-report-proof",
+  "format_version": 1,
+  "report_id": "71d80ab4-7e29-4da0-9345-a58a04813862",
+  "system_id": "ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+  "period": "2026-10",
+  "content": {
+    "note": "Events are recorded hash-only (plain SHA-256 of prompt and output). When retention removes old events, their hourly seals (counts and roots) stay; single-event proofs of removed events do not.",
+    "period": "2026-10",
+    "schema": "monitor-post-market-report/1",
+    "system": {
+      "id": "ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+      "name": "Claims assistant"
+    },
+    "hashing": "sha256",
+    "metrics": null,
+    "incidents": {
+      "items": [],
+      "opened": 0,
+      "deadlines": {},
+      "by_classification": {}
+    },
+    "metric_ids": [
+      "events",
+      "calls",
+      "error_rate",
+      "blocked_rate",
+      "overridden_rate",
+      "human_review_rate",
+      "p95_latency_ms",
+      "model_versions",
+      "recorded_share",
+      "alerts_raised",
+      "incidents_open"
+    ],
+    "period_end": "2026-11-01T00:00:00+00:00",
+    "evaluations": [],
+    "period_start": "2026-10-01T00:00:00+00:00",
+    "seal_coverage": {
+      "to": "2026-11-01T00:00:00+00:00",
+      "from": null,
+      "share": null,
+      "hours_late": 0,
+      "hours_empty": 0,
+      "hours_sealed": 0,
+      "events_sealed": 0,
+      "hours_missing": 0,
+      "hours_expected": 0
+    },
+    "configuration_versions": []
+  },
+  "content_sha256": "15dde0cb109ba50c62164320e12064a2f02a374e46e7626f96d023f99c777c92",
+  "record": {
+    "position": 7,
+    "seq": 210,
+    "record_id": "421e6fec-93ac-4094-a460-c0d546e7dc2b",
+    "record_hash": "f16abcf5eb4ed3acb6f88288c3662ad29ed2867a197e53afa81fb6a764671851",
+    "record": {
+      "format_version": 2,
+      "record_id": "421e6fec-93ac-4094-a460-c0d546e7dc2b",
+      "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+      "tenant_id": "3fa7e1a5-c4ec-4c0b-9884-156fa9d6efbe",
+      "prev_hash": "eee34f300c59b12d598442d76e483c39dda251be1e00e141dd955c2733972b6a",
+      "record_type": "monitor_report",
+      "recorded_at": "2026-11-30T05:12:50.636865Z",
+      "subject": {
+        "id": "71d80ab4-7e29-4da0-9345-a58a04813862",
+        "kind": "monitor_report",
+        "sha256": "15dde0cb109ba50c62164320e12064a2f02a374e46e7626f96d023f99c777c92",
+        "version": "2026-10"
+      },
+      "activity": {
+        "kind": "monitor_post_market_report",
+        "tool": {
+          "git_sha": null,
+          "service": "provance-api",
+          "version": "2.0.0a0"
+        },
+        "context": {
+          "period": "2026-10",
+          "trigger": "scheduled"
+        },
+        "batch_id": null,
+        "ended_at": null,
+        "started_at": null
+      },
+      "inputs": [],
+      "model_call": null,
+      "policies": [],
+      "actor": {
+        "id": "monitor.post_market",
+        "type": "system",
+        "on_behalf_of": null
+      },
+      "outcome": {
+        "events": 0,
+        "seal_share": null,
+        "hours_missing": 0,
+        "incidents_opened": 0
+      }
+    }
+  },
+  "chain": {
+    "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+    "tree_size": 8,
+    "tree_root": "dd9a94b8d2e19562c1f4bac373b617b7170842f6cca66607650325357a857433",
+    "leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+    "path": [
+      "25863670989a92be091eb771ced921fe3d3e50a208d191c02fd54ce99fddbf09",
+      "531a4b2ff57d286418e01368321bc6d2e15ccae0d4c4a71271511fed2bdae950",
+      "a6d4a82e8926501a861460e165719007eb36bf7d866c6233b805b66303c2bcac"
+    ]
+  },
+  "checkpoint": {
+    "checkpoint_id": "f6b5175e-fdad-451a-b085-f951fc413e77",
+    "sequence": 12,
+    "trigger": "evidence",
+    "created_at": "2026-11-30T05:12:50.639464+00:00",
+    "statement": {
+      "chain_count": 48,
+      "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+      "chains_root": "64fd47527d1cdba9b0332e16869a2de9dc21243288d71ba40cf6d603f58a2f6a",
+      "checkpoint_id": "f6b5175e-fdad-451a-b085-f951fc413e77",
+      "created_at": "2026-11-30T05:12:50.643641Z",
+      "environment": "development",
+      "hash": "SHA-256",
+      "previous": {
+        "checkpoint_id": "303ddd74-ceed-4521-8282-ff142c8f2457",
+        "statement_sha256": "405194c0486a0808c4dc848da870a7f309c3b213846c15fc295db29952d2ba9a"
+      },
+      "public_leaf_rule": "public Scan tree: RFC 9162 over the leaves in the order they were added; leaf = the RFC 8785 (JCS) UTF-8 bytes of {type, repository, github_repository_id, commit, run_id, statement_sha256, scanned_at}",
+      "public_tree_root": "9e04f597045ba2793e631ae7db7e337b365c05603c5ea1116a600aee0818c1e8",
+      "public_tree_size": 16,
+      "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+      "sequence": 12,
+      "type": "https://provancelabs.org/provenance/checkpoint/v2"
+    },
+    "statement_sha256": "1125f0c7306a7e754151ef62656fcaedf3487f7abf4de55cd5fce9e0ecf20449",
+    "signature": {
+      "value": "BWcPgkPebaZmzIsP+ov/fk6LJcYYAU4wBXrcELOvREUzavK40gdxLwnVkJ7gxn4due/WKniHm/C/nqDo7OqjAg==",
+      "key_id": "9ff9055a2487a946",
+      "key_set": "GET /v1/engine/provenance/public-key (pick the key by key_id)",
+      "algorithm": "Ed25519",
+      "signed_content": "RFC 8785 (JCS) canonical form of the checkpoint statement",
+      "canonicalization": "RFC 8785 (JCS)"
+    },
+    "key_id": "9ff9055a2487a946",
+    "tsa": {
+      "status": "timestamped",
+      "url": "http://127.0.0.1:61847/tsr",
+      "gen_time": "2026-11-30T05:12:50+00:00",
+      "serial": "1001",
+      "policy": "1.3.6.1.4.1.4146.2.3",
+      "nonce": 9010741559915935909,
+      "tsa_certificate_sha256": "5780e7cbf8a256c35bbf3b7d84f5c98405310edd1b5ba055ba14ab1ee37a1b5e",
+      "error": null,
+      "imprint": {
+        "hash": "SHA-256",
+        "of": "the RFC 8785 (JCS) bytes of the statement",
+        "value": "1125f0c7306a7e754151ef62656fcaedf3487f7abf4de55cd5fce9e0ecf20449"
+      },
+      "token": "MIIDLQYJKoZIhvcNAQcCoIIDHjCCAxoCAQMxDTALBglghkgBZQMEAgEwcQYLKoZIhvcNAQkQAQSgYgRgMF4CAQEGCSsGAQQBoDICAzAvMAsGCWCGSAFlAwQCAQQgESXwxzBqfnVBUe9iZW/K7fNIf3q/TeVc1fzp4OzyBEkCAgPpGA8yMDI2MTEzMDA1MTI1MFoCCH0MlbUxo3iloIIBXzCCAVswggEBoAMCAQICFAMOUZtlkE9F39TrWXL7/919dl4uMAoGCCqGSM49BAMCMCExHzAdBgNVBAMMFlByb3ZhbmNlIFRlc3QgVFNBIFJvb3QwIBcNMjYxMTI5MDUxMjUwWhgPMjEyNjExMDYwNTEyNTBaMBwxGjAYBgNVBAMMEVByb3ZhbmNlIFRlc3QgVFNBMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEuautuxmNmRrterijzy8qIcleSHrquvOU9yYj00B5nrTRPSS0IJbyrjtWJZjejYh3UJfs3kYYZwSMMEuT/HHd3qMaMBgwFgYDVR0lAQH/BAwwCgYIKwYBBQUHAwgwCgYIKoZIzj0EAwIDSAAwRQIgXX5879giO+HgMY35xC6GG1TlZ+mpic+FiXhMToX5qD0CIQDfSg9Pn9itqwvQellLGYeUiPnHIl2i2GmGkid0c77c6jGCAS4wggEqAgEBMDkwITEfMB0GA1UEAwwWUHJvdmFuY2UgVGVzdCBUU0EgUm9vdAIUAw5Rm2WQT0Xf1OtZcvv/3X12Xi4wCwYJYIZIAWUDBAIBoIGGMBoGCSqGSIb3DQEJAzENBgsqhkiG9w0BCRABBDAvBgkqhkiG9w0BCQQxIgQg00cIvGQrxVWKeChwv3cjKd6Ad4L5tQxk8QOg6q+G6JAwNwYLKoZIhvcNAQkQAi8xKDAmMCQwIgQgV4Dny/iiVsNbvzt9hPXJhAUxDt0bW6BVuhSrHuN6G14wCgYIKoZIzj0EAwIESDBGAiEAobO5gDK75rQPopSoxs5S+m/f8kygLFMXEdt0T2UFBBYCIQD0fjg5IpCFH+fUhPPY9stG/gACNZ4EPa5UZNejaMkjBA=="
+    },
+    "chain_leaf_rule": "checkpoint tree: RFC 9162 over the chain entries ordered by (tenant_id, chain_id); leaf = the RFC 8785 (JCS) UTF-8 bytes of {chain_id, head_hash, head_seq, tenant_id, tree_root, tree_size}",
+    "record_leaf_rule": "each chain's tree: RFC 9162 over its records in chain order (seq); leaf = the 32 bytes of a record_hash",
+    "chains": [
+      {
+        "tenant_id": "3fa7e1a5-c4ec-4c0b-9884-156fa9d6efbe",
+        "chain_id": "monitor:ac4e456a-eeb8-4d63-96f6-b0fc8ff5377b",
+        "head_seq": 210,
+        "head_hash": "f16abcf5eb4ed3acb6f88288c3662ad29ed2867a197e53afa81fb6a764671851",
+        "tree_size": 8,
+        "tree_root": "dd9a94b8d2e19562c1f4bac373b617b7170842f6cca66607650325357a857433",
+        "leaf_index": 11,
+        "path": [
+          "5bb3267725372d2467cc419802f1fad49222ba3c24e4092e607911c02a9b5fef",
+          "a4b5ec6f300516dfcf2070965f0fc92e093f02467fb85994970abe649c1ed403",
+          "59df379bceba35c41f0559ebd57cbb9b06a91d01ed1a461239c6899954681e2c",
+          "93c565657df62552e0f1ad05dd17327a4b466c27b84232f64d24fbcca407cab3",
+          "25d0bfcd429b35bb4c2e02f3898f57a0ad584d355192ff4e0e3ba26cc56cdf67",
+          "f5fedfa23b9aef6a9faff7dc9e2bb5379f36250a893b489a2ac2bd8094dcfb9f"
+        ]
+      }
+    ]
+  },
+  "verify": {
+    "keys": "GET /v1/engine/provenance/public-key",
+    "record": "record.record.subject.sha256 is the SHA-256 of the RFC 8785 form of content; the record's hash is on the chain path and the chain under the checkpoint",
+    "checkpoint": "Ed25519 over the RFC 8785 form of checkpoint.statement; its RFC 3161 token over the statement's SHA-256"
+  }
+}
